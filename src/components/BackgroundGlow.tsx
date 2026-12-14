@@ -1,3 +1,5 @@
+import Starfield from "./Starfield";
+
 /**
  * Fixed, very soft blush + lavender light behind the whole site.
  * Tweak opacity / size / position here if you want more or less glow.
@@ -11,6 +13,8 @@ export default function BackgroundGlow() {
       <div className="animate-drift-slow absolute top-[28%] -left-[22%] h-[58vmax] w-[58vmax] rounded-full bg-[radial-gradient(circle_at_center,var(--color-glow-lavender),transparent_65%)] blur-2xl" />
       {/* faint blush — bottom */}
       <div className="absolute -bottom-[30%] left-[30%] h-[50vmax] w-[50vmax] rounded-full bg-[radial-gradient(circle_at_center,var(--color-glow-pink),transparent_70%)] opacity-60 blur-3xl" />
+      {/* twinkling stars + an occasional shooting star */}
+      <Starfield />
       {/* hairline paper grain via a tiny SVG noise, barely visible */}
       <div
         className="absolute inset-0 opacity-[0.035] mix-blend-multiply"

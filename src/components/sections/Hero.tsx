@@ -1,6 +1,7 @@
 import { hero } from "@/content/site";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
+import Constellation from "@/components/Constellation";
 
 /** The profile photo, framed as an arched doorway to echo the Rooms cards. */
 function Portrait({ className = "" }: { className?: string }) {
@@ -40,7 +41,9 @@ export default function Hero() {
   return (
     <section id="daydream" className="relative">
       <div className="mx-auto grid max-w-6xl gap-16 px-6 pt-16 pb-24 md:grid-cols-12 md:gap-12 md:px-10 md:pt-24 md:pb-36">
-        <div className="md:col-span-7">
+        <div className="relative md:col-span-7">
+          {/* a constellation drawing itself in behind the headline */}
+          <Constellation className="absolute -top-20 right-12 -z-10 w-[36%] opacity-90 md:right-auto md:-top-28 md:left-[58%] md:w-[40%]" />
           {/* Eyebrow */}
           <Reveal>
             <p className="mb-10 flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] uppercase tracking-[0.18em] text-muted sm:text-[11px] sm:tracking-[0.3em]">

@@ -74,7 +74,72 @@
   transform: none;
 }
 
+/* ── Cosmic motion: stars, shooting stars, constellation ──────────────── */
+.star {
+  opacity: var(--star-opacity, 0.3);
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--star-opacity, 0.3); transform: scale(1); }
+  50% { opacity: calc(var(--star-opacity, 0.3) * 0.25); transform: scale(0.6); }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 140px;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(138, 134, 200, 0.35) 60%, rgba(155, 75, 87, 0.7));
+  transform: rotate(152deg) translateX(0);
+  transform-origin: left center;
+  opacity: 0;
+  animation: shoot 22s linear infinite;
+}
+@keyframes shoot {
+  0%, 92% { opacity: 0; transform: rotate(152deg) translateX(0); }
+  93% { opacity: 1; }
+  98% { opacity: 0; transform: rotate(152deg) translateX(380px); }
+  100% { opacity: 0; transform: rotate(152deg) translateX(380px); }
+}
+
+.constellation-line {
+  stroke: var(--color-accent);
+  stroke-opacity: 0.32;
+  stroke-width: 0.8;
+  animation: draw 1.4s ease-out forwards;
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+.constellation-node {
+  fill: var(--color-foreground);
+  fill-opacity: 0.55;
+  opacity: 0;
+  animation: node-in 0.8s ease-out forwards;
+}
+@keyframes node-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+.constellation-node { transform-box: fill-box; transform-origin: center; }
+.constellation-halo {
+  fill: var(--color-accent);
+  fill-opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halo 6s ease-out infinite;
+}
+@keyframes halo {
+  0% { fill-opacity: 0.22; transform: scale(0.3); }
+  60%, 100% { fill-opacity: 0; transform: scale(1.6); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .constellation-line { stroke-dashoffset: 0 !important; }
+  .constellation-node { opacity: 1 !important; }
+  .shooting-star { display: none; }
   html {
     scroll-behavior: auto;
   }
