@@ -300,53 +300,53 @@ export const studioIntro = {
 };
 
 // ✏️ Your pieces, in the order they appear on the wall.
-// Titles, mediums and stories are drafts — rewrite them in your own words.
+// Titles and stories come from the captions on @poiesis_studio.
 export const artworks: Artwork[] = [
   {
-    title: "Violin and Lilies",
+    title: "Lily Sonata",
     medium: "Oil",
     image: artViolinAndLilies,
     story:
-      "A red violin resting on open sheet music, white lilies leaning in from the dark. Music and flowers — two things that only last as long as someone is paying attention.",
+      "A quiet echo of Beethoven. This is my own violin, resting on the open score after the last note has faded. The lilies lean in as if still listening, and the music lingers in the dark between them.",
   },
   {
-    title: "The Rabbit Between Us",
+    title: "Innocent Bond",
     medium: "Watercolor",
     image: artRabbitBetweenUs,
     story:
-      "Two girls in sun hats, a white rabbit, a red cloth between them, and tall grass all around — a quiet, shared moment of care.",
+      "A duet of tender hearts and whispered trust, woven in the hush of childhood. Two sun hats bow together over something small and white, and the whole wide field falls quiet to let them keep it safe.",
   },
   {
-    title: "Two Children, Looking Up",
+    title: "Embers of Hope",
     medium: "Charcoal and white on cardboard",
     image: artTwoChildren,
     story:
-      "Two young faces turned upward, drawn on cardboard so the corrugated texture shows through — the most ordinary material holding the most open expressions.",
+      "Even in the dust, their eyes carry tomorrow. Drawn on plain cardboard, the most ordinary of grounds, two small faces turn upward toward a light we cannot see, and still they glow.",
   },
   {
-    title: "Under the Lamp",
+    title: "Prisoner of Thought",
     medium: "Watercolor, in two panels",
     image: artUnderTheLamp,
     story:
-      "A desk lamp above, a girl curled into herself below, and bubbles drifting between the two panels. Split across two sheets, the way some feelings are.",
+      "No true despair dwells in this world, only souls imprisoned by their own thoughts. The lamp shines on, the bubbles drift past, and the only walls in the room are the ones she carries inside.",
   },
   {
     title: "Sea Wind",
     medium: "Oil on canvas",
     image: artSeaWind,
-    story: "A laugh caught mid-turn — blonde hair crossing the face, a blue collar against a cloudy, sea-colored sky.",
+    story: "Some smiles stay bright even after the years blur. The wind lifts her hair, the sea-gray sky rolls on behind her, and the laugh holds still, exactly as it was.",
   },
   {
-    title: "Roses in Glass",
+    title: "Frosted Flora",
     medium: "Watercolor and pastel",
     image: artRosesInGlass,
-    story: "Yellow, coral and deep red roses in a clear glass, their stems crossing underwater. Some are opening, some already past it.",
+    story: "Roses in frosted glass, their stems crossing beneath the surface like quiet conversations. Some are still opening, some are already letting go, and all of them hold the light a little longer.",
   },
   {
     title: "Sunflowers at Dusk",
     medium: "Acrylic on canvas",
     image: artSunflowers,
-    story: "Two pale sunflowers against a violet-dark ground — light flowers painted in the hour after the light has gone.",
+    story: "Blooming is the softest form of resilience. Even after the sun has gone, they keep their faces turned toward where the light was, gentle and unbowed against the dark.",
   },
   {
     title: "Girl in Polka Dots",
@@ -361,16 +361,16 @@ export const artworks: Artwork[] = [
     story: "A glass on a carved stand, cherries, a plum and two gourds on draped cloth — an exercise in how light falls across folds.",
   },
   {
-    title: "Apples in the Folds",
+    title: "Shadowed Harvest",
     medium: "Graphite",
     image: artApplesInFolds,
-    story: "Apples and pears tucked into crumpled cloth, seen from above, a stem cutting across the page.",
+    story: "The fruit held weight, but the rose held memory. Among the folds of cloth the apple gleams and the pear sits heavy, while a dried rose waits in the shadows, keeping what the others have forgotten.",
   },
   {
-    title: "Two on a Plate",
+    title: "Paired Stillness",
     medium: "Graphite",
     image: artTwoOnAPlate,
-    story: "A pear and an apple on a plain plate. The simplest still life — and the one that teaches you shadow.",
+    story: "A simple companionship. A pear and an apple, side by side on a plain white plate, sharing one shadow and asking nothing more.",
   },
 ];
 
