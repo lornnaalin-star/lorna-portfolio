@@ -30,7 +30,7 @@ export const profile = {
   studies: "Economics & Political Science",
   metaTitle: "Lorna Lin — Connecting people and ideas",
   metaDescription:
-    "Lorna Lin connects people, ideas and institutions across finance, policy, media and culture. Penn ’26, Economics & Political Science.",
+    "Lorna Lin connects people, ideas and institutions across finance, policy, media and culture. University of Pennsylvania graduate, Class of 2026, Economics & Political Science.",
 };
 
 // ✏️ Links — replace the placeholder URLs with your own.
@@ -91,7 +91,7 @@ export const hero = {
   },
   // Small margin notes shown beside the hero on large screens.
   marginalia: [
-    { label: "Currently", value: "Penn ’26 · Econ & PoliSci" },
+    { label: "Graduated", value: "University of Pennsylvania ’26 · Economics & Political Science" },
     { label: "Thinking about", value: "Why some institutions earn trust" },
     { label: "Building", value: "The Meridian" },
     { label: "Reading", value: "Anything with footnotes" },
