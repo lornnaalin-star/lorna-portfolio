@@ -203,6 +203,8 @@ export type Artwork = {
   /** e.g. "Oil on canvas", "Watercolor", "Charcoal on paper" */
   medium?: string;
   year?: string;
+  /** A short line shown under the title — e.g. the Instagram caption. */
+  subtitle?: string;
   /** The story behind the piece — shown when someone opens it. */
   story?: string;
   /**
@@ -228,37 +230,42 @@ export const studioIntro = {
 export const artworks: Artwork[] = [
   {
     title: "Lily Sonata",
+    subtitle: "A quiet echo of Beethoven.",
     medium: "Oil",
     image: artViolinAndLilies,
     story:
-      "A quiet echo of Beethoven. The hall has emptied, and my violin rests on the open score. White lilies lean in, still listening for the last note.",
+      "The hall has emptied, and my violin rests on the open score. White lilies lean in, still listening for the last note.",
   },
   {
     title: "Innocent Bond",
+    subtitle: "A duet of tender hearts and whispered trust, woven in the hush of childhood.",
     medium: "Watercolor",
     image: artRabbitBetweenUs,
     story:
-      "A duet of tender hearts and whispered trust, woven in the hush of childhood. Two sun hats bow together over something small and white, and the whole wide field falls quiet to let them keep it safe.",
+      "Two sun hats bow together over something small and white, and the whole wide field falls quiet to let them keep it safe.",
   },
   {
     title: "Embers of Hope",
+    subtitle: "Even in the dust, their eyes carry tomorrow.",
     medium: "Charcoal and white on cardboard",
     image: artTwoChildren,
     story:
-      "Even in the dust, their eyes carry tomorrow. Two orphans sit side by side. One looks up, still waiting for morning; the other has already learned what the night can take. Between them, a small ember refuses to go out.",
+      "Two orphans sit side by side. One looks up, still waiting for morning; the other has already learned what the night can take. Between them, a small ember refuses to go out.",
   },
   {
     title: "Prisoner of Thought",
+    subtitle: "No true despair dwells in this world, only souls imprisoned by their own thoughts.",
     medium: "Watercolor, in two panels",
     image: artUnderTheLamp,
     story:
-      "No true despair dwells in this world, only souls imprisoned by their own thoughts. The lamp shines on, the bubbles drift past, and the only walls in the room are the ones she carries inside.",
+      "The lamp shines on, the bubbles drift past, and the only walls in the room are the ones she carries inside.",
   },
   {
     title: "Sea Wind",
+    subtitle: "Some smiles stay bright even after the years blur.",
     medium: "Oil on canvas",
     image: artSeaWind,
-    story: "Some smiles stay bright even after the years blur. The wind lifts her hair, the sea-gray sky rolls on behind her, and the laugh holds still, exactly as it was.",
+    story: "The wind lifts her hair, the sea-gray sky rolls on behind her, and the laugh holds still, exactly as it was.",
   },
   {
     title: "Frosted Flora",
@@ -268,9 +275,10 @@ export const artworks: Artwork[] = [
   },
   {
     title: "Sunflowers at Dusk",
+    subtitle: "Blooming is the softest form of resilience.",
     medium: "Acrylic on canvas",
     image: artSunflowers,
-    story: "Blooming is the softest form of resilience. Even after the sun has gone, they keep their faces turned toward where the light was, gentle and unbowed against the dark.",
+    story: "Even after the sun has gone, they keep their faces turned toward where the light was, gentle and unbowed against the dark.",
   },
   {
     title: "Girl in Polka Dots",
@@ -286,15 +294,17 @@ export const artworks: Artwork[] = [
   },
   {
     title: "Shadowed Harvest",
+    subtitle: "The fruit held weight, but the rose held memory.",
     medium: "Graphite",
     image: artApplesInFolds,
-    story: "The fruit held weight, but the rose held memory. Among the folds of cloth the apple gleams and the pear sits heavy, while a dried rose waits in the shadows, keeping what the others have forgotten.",
+    story: "Among the folds of cloth the apple gleams and the pear sits heavy, while a dried rose waits in the shadows, keeping what the others have forgotten.",
   },
   {
     title: "Paired Stillness",
+    subtitle: "A simple companionship.",
     medium: "Graphite",
     image: artTwoOnAPlate,
-    story: "A simple companionship. A pear and an apple, side by side on a plain white plate, sharing one shadow and asking nothing more.",
+    story: "A pear and an apple, side by side on a plain white plate, sharing one shadow and asking nothing more.",
   },
 ];
 

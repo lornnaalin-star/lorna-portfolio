@@ -119,8 +119,11 @@ function Lightbox({
               Piece {toRoman(index)} of {toRoman(pieces.length - 1)}
             </p>
             <h3 className="mt-5 font-serif text-4xl leading-[1.05] font-light text-foreground md:text-5xl">{art.title}</h3>
+            {art.subtitle && (
+              <p className="mt-4 font-serif text-xl leading-snug text-accent italic md:text-2xl">{art.subtitle}</p>
+            )}
             {(art.medium || art.year) && (
-              <p className="mt-3 text-[12px] tracking-[0.14em] text-accent uppercase">
+              <p className="mt-5 text-[11px] tracking-[0.16em] text-muted uppercase">
                 {[art.medium, art.year].filter(Boolean).join(" · ")}
               </p>
             )}
