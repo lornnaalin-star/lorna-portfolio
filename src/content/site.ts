@@ -72,7 +72,7 @@ export const hero = {
     after: "they rarely share.",
   },
   intro:
-    "I’m Lorna Lin. I let my mind wander between policy, capital, institutions, and culture — and write down what I find.",
+    "I’m Lorna. I let my mind wander between policy, capital, institutions, and culture — and write down what I find.",
   primaryCta: { label: "Ask for an introduction", href: links.introduction },
   // Shows "Read The Meridian" once links.meridian is set; until then, points to your writing.
   secondaryCta: links.meridian
