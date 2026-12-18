@@ -74,6 +74,50 @@
   transform: none;
 }
 
+/* ── Essay body (Markdown from the writing editor) ───────────────────── */
+.essay {
+  font-size: 17px;
+  line-height: 1.85;
+  color: color-mix(in srgb, var(--color-foreground) 85%, transparent);
+}
+.essay > * + * { margin-top: 1.5rem; }
+.essay > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.35rem 0.6rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 4.2rem;
+  line-height: 0.8;
+  color: var(--color-accent);
+}
+.essay h2, .essay h3 {
+  margin-top: 3rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-foreground);
+}
+.essay h2 { font-size: 2.1rem; }
+.essay h3 { font-size: 1.6rem; font-style: italic; }
+.essay a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.essay strong { color: var(--color-foreground); font-weight: 600; }
+.essay blockquote {
+  margin: 2.5rem 0;
+  border-left: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
+  padding-left: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--color-foreground) 85%, transparent);
+}
+.essay ul, .essay ol { padding-left: 1.4rem; }
+.essay ul { list-style: disc; }
+.essay ol { list-style: decimal; }
+.essay li + li { margin-top: 0.5rem; }
+.essay li::marker { color: var(--color-accent); }
+.essay img { margin: 2.5rem 0; width: 100%; border-radius: 1rem; border: 1px solid var(--color-border); }
+.essay hr { margin: 3rem auto; width: 3rem; border: 0; border-top: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent); }
+
 /* ── Cosmic motion: stars, shooting stars, constellation ──────────────── */
 .star {
   opacity: var(--star-opacity, 0.3);

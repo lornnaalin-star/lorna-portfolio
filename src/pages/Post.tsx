@@ -4,7 +4,7 @@ import { posts, profile } from "@/content/site";
 import { usePageTitle } from "@/lib/usePageTitle";
 import NotFound from "./NotFound";
 
-/** /writing/:slug — a single essay page, rendered from the content in site.ts. */
+/** /writing/:slug — a single essay page, rendered from src/content/writing/<slug>.md. */
 export default function Post() {
   const { slug } = useParams();
   const post = posts.find((p) => p.slug === slug);
@@ -12,7 +12,6 @@ export default function Post() {
 
   if (!post) return <NotFound />;
 
-  const paragraphs = post.body ?? [];
   const next = posts[(posts.indexOf(post) + 1) % posts.length];
 
   return (
@@ -37,12 +36,12 @@ export default function Post() {
         <span className="h-px flex-1 bg-border" />
       </div>
 
-      {paragraphs.length > 0 ? (
-        <div className="space-y-6 text-[17px] leading-[1.85] text-foreground/85">
-          {paragraphs.map((paragraph, index) => (
-            <p key={`${post.slug}-${index}`}>{paragraph}</p>
-          ))}
-        </div>
+      {post.cover && (
+        <img src={post.cover} alt="" className="mb-12 w-full rounded-2xl border border-border object-cover" />
+      )}
+
+      {post.html ? (
+        <div className="essay" dangerouslySetInnerHTML={{ __html: post.html }} />
       ) : (
         <p className="text-[17px] leading-[1.85] text-muted">
           This piece is still being written. Check back soon — or, if the title sparked a thought, write to me and tell me what you’d want it to say.

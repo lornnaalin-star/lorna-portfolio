@@ -1,0 +1,84 @@
+# Writing editor (Sveltia CMS) — open it at /admin/ on your site.
+# Each essay is saved as a Markdown file in src/content/writing/ in your GitHub repo.
+
+backend:
+  name: github
+  repo: lornnaalin-star/lorna-portfolio
+  branch: main
+  commit_messages:
+    create: "Writing: new draft “{{slug}}”"
+    update: "Writing: update “{{slug}}”"
+    delete: "Writing: delete “{{slug}}”"
+    uploadMedia: "Writing: upload {{path}}"
+    deleteMedia: "Writing: delete {{path}}"
+
+# Images you add to an essay are stored here and served from /images/writing
+media_folder: public/images/writing
+public_folder: /images/writing
+
+app_title: Lorna’s writing desk
+
+collections:
+  - name: writing
+    label: Writing
+    label_singular: Essay
+    description: >
+      Your essays, reflections and notes. Leave “Publish on site” off while you draft —
+      turn it on and save when you’re ready for it to go live.
+    folder: src/content/writing
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} · {{published | ternary('Published', 'Draft')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: published
+        label: Publish on site
+        widget: boolean
+        default: false
+        hint: Off = private draft. On = visible on your website once saved.
+      - name: featured
+        label: Feature at the top of Writing
+        widget: boolean
+        default: false
+        hint: Shows this piece as the large card. Turn it on for one essay at a time.
+      - name: kind
+        label: Form
+        widget: select
+        options: [Essay, Reflection, Notes, Dispatch]
+        default: Essay
+      - name: date
+        label: Date
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        hint: Used to order your writing, newest first.
+      - name: date_label
+        label: Date shown on the site (optional)
+        widget: string
+        required: false
+        hint: Leave empty to show the date above, or write something like “Fall 2026”.
+      - name: excerpt
+        label: Short summary
+        widget: text
+        hint: One or two sentences shown on the card and under the title.
+      - name: read_time
+        label: Reading time (optional)
+        widget: string
+        required: false
+        hint: Leave empty and it’s worked out for you, e.g. “6 min”.
+      - name: cover
+        label: Cover image (optional)
+        widget: image
+        required: false
+      - name: external_link
+        label: Published elsewhere? Link (optional)
+        widget: string
+        required: false
+        hint: If this piece lives on The Meridian, paste its link and the card will point there.
+      - name: body
+        label: Essay
+        widget: markdown

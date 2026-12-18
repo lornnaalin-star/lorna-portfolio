@@ -87,3 +87,21 @@ The Studio section can show your latest @poiesis_studio posts automatically via 
 4. Copy the feed URL (`https://feeds.behold.so/...`) into `instagramFeed` in `src/content/site.ts`.
 
 Each post's title comes from the first line of its caption, and each tile links to the post. If the feed is empty or can't load, the site shows the `artworks` list instead.
+
+## Writing editor (/admin)
+
+Your essays live as Markdown files in `src/content/writing/`. You write and publish them from a private editor at **`/admin/`** on your site (built with [Sveltia CMS](https://github.com/sveltia/sveltia-cms)). Every save goes straight into this GitHub repo.
+
+**One-time setup: create your sign-in key**
+1. On GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+2. Name it "Writing desk", choose an expiration, and under **Repository access** pick **Only select repositories → lorna-portfolio**.
+3. Under **Permissions → Repository permissions**, set **Contents** to **Read and write**.
+4. Generate it and copy the token. Keep it private, like a password.
+
+**Writing**
+1. Open `https://<your-site>/admin/`, with the slash at the end. Before the site is public, run `npm run dev` and open `http://localhost:8080/admin/index.html`.
+2. Click **Sign In with Token** and paste your key. It stays saved in that browser.
+3. **Writing → New Essay**. Write freely; **Save** keeps it as a private draft while **Publish on site** is off.
+4. When it's ready, turn on **Publish on site** and **Save**. Once the site is hosted, it goes live a minute or two later.
+
+Images added in the editor are stored in `public/images/writing/`.

@@ -12,9 +12,11 @@
     "@fontsource/cormorant-garamond": "^5.1.0",
     "@fontsource/manrope": "^5.1.0",
     "lucide-react": "^0.460.0",
+    "marked": "^15.0.12",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "react-router-dom": "^6.28.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.0.0",
