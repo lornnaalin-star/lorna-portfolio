@@ -91,7 +91,7 @@ export const hero = {
   },
   // Small margin notes shown beside the hero on large screens.
   marginalia: [
-    { label: "Graduated", value: "University of Pennsylvania ’26 · Economics & Political Science" },
+    { label: "University", value: "University of Pennsylvania ’26 · Economics & Political Science" },
     { label: "Thinking about", value: "Why some institutions earn trust" },
     { label: "Building", value: "The Meridian" },
     { label: "Reading", value: "Anything with footnotes" },
