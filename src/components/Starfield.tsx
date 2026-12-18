@@ -26,7 +26,7 @@ const stars = Array.from({ length: STAR_COUNT }, (_, i) => {
     left: rand() * 100,
     size,
     color: tints[Math.floor(rand() * tints.length)],
-    opacity: 0.18 + rand() * 0.3,
+    opacity: 0.26 + rand() * 0.36,
     duration: 3 + rand() * 5,
     delay: -rand() * 8,
     sparkle: size > 2.2,
