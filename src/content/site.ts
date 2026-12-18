@@ -231,7 +231,7 @@ export const artworks: Artwork[] = [
     medium: "Oil",
     image: artViolinAndLilies,
     story:
-      "A quiet echo of Beethoven. This is my own violin, resting on the open score after the last note has faded. The lilies lean in as if still listening, and the music lingers in the dark between them.",
+      "A quiet echo of Beethoven. This is my own violin. After my orchestra concert, a friend photographed it resting on the open score among white lilies, and I painted her photograph so the moment would not fade. The last note had already left the hall, yet the lilies lean in as if still listening. In paint, the music stays.",
   },
   {
     title: "Innocent Bond",
@@ -245,7 +245,7 @@ export const artworks: Artwork[] = [
     medium: "Charcoal and white on cardboard",
     image: artTwoChildren,
     story:
-      "Even in the dust, their eyes carry tomorrow. Drawn on plain cardboard, the most ordinary of grounds, two small faces turn upward toward a light we cannot see, and still they glow.",
+      "Even in the dust, their eyes carry tomorrow. Two orphans, drawn in charcoal on plain cardboard, the same material that so often becomes a roof, a bed, a wall. One lifts her eyes toward a light we cannot see, still waiting for the morning. The other has already learned what the night can take. Poverty steals so much from a childhood, but it cannot take everything: between these two faces, hope and despair sit shoulder to shoulder, and the ember is still glowing.",
   },
   {
     title: "Prisoner of Thought",
