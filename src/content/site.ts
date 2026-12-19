@@ -63,7 +63,7 @@ export const navItems = [
 
 // ✏️ HERO (Daydream)
 export const hero = {
-  eyebrow: ["Daydream artist", "Connector", "Writer"],
+  eyebrow: ["Connector", "Writer"],
   // The headline is split into three parts so the middle phrase
   // can be set in wine-red italic. Change any of the three.
   headline: {
@@ -193,7 +193,7 @@ export const writingIntro = {
 export const meridianFeature = {
   label: "Currently building",
   title: "The Meridian",
-  body: "A publication I’m building — a place for essays and conversations that cross the lines between disciplines.",
+  body: "A publication I’m building to promote public thinking — bringing ideas out of closed rooms and into the open, where anyone can join the conversation.",
   linkLabel: "readthemeridian.org",
 };
 
