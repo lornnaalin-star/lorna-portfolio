@@ -38,6 +38,16 @@ export default function Writing() {
                 {featured.title}
               </h3>
               <p className={`mt-6 leading-relaxed text-muted ${rest.length ? "text-[15px]" : "max-w-2xl text-[17px]"}`}>{featured.excerpt}</p>
+              {featured.quote && (
+                <figure className="mt-8 max-w-2xl border-l border-accent/40 pl-5">
+                  <blockquote className="font-serif text-2xl leading-snug text-foreground/85 italic md:text-3xl">
+                    “{featured.quote}”
+                  </blockquote>
+                  {featured.quoteSource && (
+                    <figcaption className="mt-2 text-[11px] tracking-[0.18em] text-muted uppercase">— {featured.quoteSource}</figcaption>
+                  )}
+                </figure>
+              )}
             </div>
             <div className="relative mt-12 flex items-center justify-between border-t border-border pt-5 text-[12px] tracking-[0.1em] text-muted">
               <span>

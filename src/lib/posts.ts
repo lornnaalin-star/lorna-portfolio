@@ -25,6 +25,9 @@ export type Post = {
   href?: string;
   featured?: boolean;
   cover?: string;
+  /** an optional epigraph shown on the card and page */
+  quote?: string;
+  quoteSource?: string;
   /** the essay itself, rendered from Markdown to HTML */
   html: string;
 };
@@ -41,6 +44,8 @@ type FrontMatter = {
   read_time?: string;
   external_link?: string;
   cover?: string;
+  quote?: string;
+  quote_source?: string;
 };
 
 const files = import.meta.glob("/src/content/writing/*.md", {
@@ -87,6 +92,8 @@ export const posts: Post[] = Object.entries(files)
       href: data.external_link || undefined,
       featured: !!data.featured,
       cover: data.cover || undefined,
+      quote: data.quote || undefined,
+      quoteSource: data.quote_source || undefined,
       html: marked.parse(body.trim(), { async: false }) as string,
     };
   })

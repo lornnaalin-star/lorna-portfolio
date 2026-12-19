@@ -75,6 +75,15 @@ collections:
         widget: string
         required: false
         hint: Leave empty and it’s worked out for you, e.g. “6 min”.
+      - name: quote
+        label: Epigraph quote (optional)
+        widget: string
+        required: false
+        hint: A short quote shown on the card and at the top of the piece.
+      - name: quote_source
+        label: Quote by (optional)
+        widget: string
+        required: false
       - name: cover
         label: Cover image (optional)
         widget: image

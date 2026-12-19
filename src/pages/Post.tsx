@@ -25,7 +25,11 @@ export default function Post() {
 
       <p className="mt-14 flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-accent">
         {post.kind} <span className="h-px w-6 bg-accent/50" /> {post.date}
-        <span className="h-px w-6 bg-accent/50" /> {post.readTime}
+        {post.readTime && (
+          <>
+            <span className="h-px w-6 bg-accent/50" /> {post.readTime}
+          </>
+        )}
       </p>
       <h1 className="mt-6 font-serif text-5xl leading-[1.02] font-light text-foreground md:text-7xl">{post.title}</h1>
       <p className="mt-8 font-serif text-2xl leading-snug font-light text-foreground/75 italic">{post.excerpt}</p>
@@ -35,6 +39,15 @@ export default function Post() {
         <span className="font-serif text-accent">❦</span>
         <span className="h-px flex-1 bg-border" />
       </div>
+
+      {post.quote && (
+        <figure className="mb-14 border-l border-accent/40 pl-6">
+          <blockquote className="font-serif text-3xl leading-snug text-foreground/85 italic">“{post.quote}”</blockquote>
+          {post.quoteSource && (
+            <figcaption className="mt-3 text-[11px] tracking-[0.18em] text-muted uppercase">— {post.quoteSource}</figcaption>
+          )}
+        </figure>
+      )}
 
       {post.cover && (
         <img src={post.cover} alt="" className="mb-12 w-full rounded-2xl border border-border object-cover" />
