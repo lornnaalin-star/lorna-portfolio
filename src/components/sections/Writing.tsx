@@ -155,32 +155,41 @@ export default function Writing() {
                   </div>
                 )}
               </div>
-              <div className="flex flex-col gap-8 md:col-span-5 md:items-end md:self-stretch md:justify-between">
-                {meridianFeature.preview && (
-                  // A small browser window showing The Meridian's homepage
-                  <figure className="w-full overflow-hidden rounded-xl border border-background/15 bg-background/5 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)] transition-transform duration-700 group-hover:-translate-y-1 md:mt-2">
-                    <div className="flex items-center gap-2 border-b border-background/10 bg-background/10 px-3 py-2">
-                      <span className="h-2 w-2 rounded-full bg-background/30" />
-                      <span className="h-2 w-2 rounded-full bg-background/30" />
-                      <span className="h-2 w-2 rounded-full bg-background/30" />
-                      <span className="ml-2 truncate rounded-md bg-background/10 px-2 py-0.5 text-[10px] tracking-[0.06em] text-background/60">
-                        {meridianFeature.linkLabel}
-                      </span>
-                    </div>
-                    <img
-                      src={meridianFeature.preview}
-                      alt="The Meridian homepage: “At the intersection of people & ideas”"
-                      loading="lazy"
-                      className="block w-full"
-                    />
-                  </figure>
-                )}
+              <div className="md:col-span-5 md:justify-self-end">
                 <span className="inline-flex items-center gap-2 rounded-full border border-background/25 px-6 py-3 text-[14px] tracking-[0.02em] transition-colors duration-500 group-hover:border-[#e9d3d8] group-hover:text-[#e9d3d8]">
                   {meridianFeature.linkLabel}
                   <ArrowUpRight size={16} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </div>
             </div>
+
+            {meridianFeature.preview && (
+              // The Meridian's homepage, rising out of the card at a gentle tilt
+              <div className="relative mt-14 -mb-12 [perspective:1600px] md:mt-16 md:-mb-16">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-[10%] top-6 h-2/3 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(204,200,240,0.35),transparent_70%)] blur-2xl"
+                />
+                <figure className="relative mx-auto w-full max-w-4xl origin-bottom overflow-hidden rounded-t-xl border border-b-0 border-background/20 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)] transition-transform duration-[900ms] ease-out [transform:rotateX(14deg)] group-hover:[transform:rotateX(4deg)_translateY(-6px)]">
+                  <div className="flex items-center gap-2 border-b border-black/5 bg-[#ece8e3] px-4 py-2.5">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#e0786f]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#e3b65b]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#7fbf6a]" />
+                    <span className="mx-auto rounded-md bg-white/70 px-10 py-0.5 text-[11px] tracking-[0.04em] text-black/50">
+                      {meridianFeature.linkLabel}
+                    </span>
+                  </div>
+                  <img
+                    src={meridianFeature.preview}
+                    alt="The Meridian homepage: “At the intersection of people & ideas”"
+                    loading="lazy"
+                    className="block w-full"
+                  />
+                  {/* fade the bottom of the page into the card */}
+                  <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-foreground to-transparent" />
+                </figure>
+              </div>
+            )}
           </a>
         </Reveal>
       )}
