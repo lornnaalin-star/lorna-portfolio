@@ -1,7 +1,7 @@
 ---
 title: "The Power of Perspective"
-published: true
-featured: true
+published: false
+featured: false
 kind: Essay
 date: 2026-10-01
 date_label: "Fall 2026"

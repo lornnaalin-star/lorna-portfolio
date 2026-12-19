@@ -1,6 +1,6 @@
 ---
 title: "Reflections"
-published: true
+published: false
 featured: false
 kind: Reflection
 date: 2026-01-01

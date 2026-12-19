@@ -44,7 +44,9 @@ export default function Post() {
         <div className="essay" dangerouslySetInnerHTML={{ __html: post.html }} />
       ) : (
         <p className="text-[17px] leading-[1.85] text-muted">
-          This piece is still being written. Check back soon — or, if the title sparked a thought, write to me and tell me what you’d want it to say.
+          {post.kind === "Book"
+            ? "This book is still being written. Excerpts will appear here as it takes shape — and if its question speaks to you, I’d love to hear from you."
+            : "This piece is still being written. Check back soon — or, if the title sparked a thought, write to me and tell me what you’d want it to say."}
         </p>
       )}
 

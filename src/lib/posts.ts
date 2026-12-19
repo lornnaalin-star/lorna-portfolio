@@ -12,7 +12,9 @@ import { marked } from "marked";
 export type Post = {
   slug: string;
   title: string;
-  kind: "Essay" | "Reflection" | "Notes" | "Dispatch";
+  kind: "Essay" | "Reflection" | "Notes" | "Dispatch" | "Book";
+  /** e.g. "Work in progress" — shown instead of “Featured” on the card */
+  status?: string;
   /** display date, e.g. "Fall 2026" or "December 17, 2026" */
   date: string;
   /** ISO date used for ordering (newest first) */
@@ -32,6 +34,7 @@ type FrontMatter = {
   published?: boolean;
   featured?: boolean;
   kind?: Post["kind"];
+  status?: string;
   date?: string;
   date_label?: string;
   excerpt?: string;
@@ -64,7 +67,7 @@ const formatDate = (iso?: string) => {
 
 const estimateReadTime = (text: string) => {
   const words = text.replace(/[#>*_`\[\]()!-]/g, " ").split(/\s+/).filter(Boolean).length;
-  return words === 0 ? "—" : `${Math.max(1, Math.round(words / 220))} min`;
+  return words === 0 ? "" : `${Math.max(1, Math.round(words / 220))} min`;
 };
 
 export const posts: Post[] = Object.entries(files)
@@ -76,6 +79,7 @@ export const posts: Post[] = Object.entries(files)
       slug,
       title: data.title ?? slug,
       kind: data.kind ?? "Essay",
+      status: data.status || undefined,
       date: data.date_label || formatDate(data.date),
       sortDate: String(data.date ?? ""),
       readTime: data.read_time || estimateReadTime(body),

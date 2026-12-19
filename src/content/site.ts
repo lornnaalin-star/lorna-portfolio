@@ -183,8 +183,8 @@ export { posts, type Post } from "@/lib/posts";
 
 export const writingIntro = {
   eyebrow: "IV · Writing",
-  title: "An archive in progress",
-  body: "Essays, reflections and notes — written to think, kept to remember.",
+  title: "Works in progress",
+  body: "What I’m writing now: a book and a publication. Finished essays will appear here as they’re ready.",
 };
 
 

@@ -48,8 +48,13 @@ collections:
       - name: kind
         label: Form
         widget: select
-        options: [Essay, Reflection, Notes, Dispatch]
+        options: [Essay, Reflection, Notes, Dispatch, Book]
         default: Essay
+      - name: status
+        label: Status (optional)
+        widget: string
+        required: false
+        hint: e.g. “Work in progress”. Shown on the card in place of “Featured”.
       - name: date
         label: Date
         widget: datetime

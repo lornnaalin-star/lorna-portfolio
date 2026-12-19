@@ -21,7 +21,7 @@ export default function Writing() {
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         {/* Featured */}
-        <Reveal className="lg:col-span-5">
+        <Reveal className={rest.length ? "lg:col-span-5" : "lg:col-span-12"}>
           <SmartLink
             href={postHref(featured)}
             className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card/80 p-8 transition-all duration-700 hover:border-accent/30 hover:shadow-[0_30px_70px_-35px_rgba(31,42,86,0.3)] md:p-10"
@@ -32,26 +32,27 @@ export default function Writing() {
             />
             <div className="relative">
               <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.25em] text-accent">
-                Featured <span className="h-px w-6 bg-accent/50" /> {featured.kind}
+                {featured.status ?? "Featured"} <span className="h-px w-6 bg-accent/50" /> {featured.kind}
               </p>
               <h3 className="mt-8 font-serif text-4xl leading-[1.05] font-light text-foreground md:text-5xl">
                 {featured.title}
               </h3>
-              <p className="mt-6 text-[15px] leading-relaxed text-muted">{featured.excerpt}</p>
+              <p className={`mt-6 leading-relaxed text-muted ${rest.length ? "text-[15px]" : "max-w-2xl text-[17px]"}`}>{featured.excerpt}</p>
             </div>
             <div className="relative mt-12 flex items-center justify-between border-t border-border pt-5 text-[12px] tracking-[0.1em] text-muted">
               <span>
-                {featured.date} · {featured.readTime}
+                {[featured.date, featured.readTime].filter(Boolean).join(" · ")}
               </span>
               <span className="flex items-center gap-1 text-foreground transition-colors group-hover:text-accent">
-                Read
+                {featured.status ? "About it" : "Read"}
                 <ArrowUpRight size={15} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </div>
           </SmartLink>
         </Reveal>
 
-        {/* Archive index */}
+        {/* Archive index — only when there's more than one piece */}
+        {rest.length > 0 && (
         <div className="lg:col-span-7">
           <Reveal>
             <div className="hidden grid-cols-12 border-b border-border pb-3 text-[10px] uppercase tracking-[0.28em] text-muted md:grid">
@@ -99,6 +100,7 @@ export default function Writing() {
             </SmartLink>
           </Reveal>
         </div>
+        )}
       </div>
 
       {/* The Meridian — the publication Lorna is building. Edit `meridianFeature` in site.ts. */}

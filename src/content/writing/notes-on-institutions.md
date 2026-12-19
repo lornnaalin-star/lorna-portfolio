@@ -1,6 +1,6 @@
 ---
 title: "Notes on Institutions"
-published: true
+published: false
 featured: false
 kind: Notes
 date: 2026-07-01
