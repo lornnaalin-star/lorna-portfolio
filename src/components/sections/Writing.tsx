@@ -131,7 +131,7 @@ export default function Writing() {
               className="pointer-events-none absolute -bottom-40 left-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(221,218,238,0.18),transparent_70%)]"
             />
             <div className="relative grid gap-8 md:grid-cols-12 md:items-end">
-              <div className="md:col-span-8">
+              <div className="md:col-span-7">
                 <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-background/60">
                   <span className="h-px w-8 bg-[#e9d3d8]/60" />
                   {meridianFeature.label}
@@ -155,7 +155,26 @@ export default function Writing() {
                   </div>
                 )}
               </div>
-              <div className="md:col-span-4 md:justify-self-end">
+              <div className="flex flex-col gap-8 md:col-span-5 md:items-end md:self-stretch md:justify-between">
+                {meridianFeature.preview && (
+                  // A small browser window showing The Meridian's homepage
+                  <figure className="w-full overflow-hidden rounded-xl border border-background/15 bg-background/5 shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)] transition-transform duration-700 group-hover:-translate-y-1 md:mt-2">
+                    <div className="flex items-center gap-2 border-b border-background/10 bg-background/10 px-3 py-2">
+                      <span className="h-2 w-2 rounded-full bg-background/30" />
+                      <span className="h-2 w-2 rounded-full bg-background/30" />
+                      <span className="h-2 w-2 rounded-full bg-background/30" />
+                      <span className="ml-2 truncate rounded-md bg-background/10 px-2 py-0.5 text-[10px] tracking-[0.06em] text-background/60">
+                        {meridianFeature.linkLabel}
+                      </span>
+                    </div>
+                    <img
+                      src={meridianFeature.preview}
+                      alt="The Meridian homepage: “At the intersection of people & ideas”"
+                      loading="lazy"
+                      className="block w-full"
+                    />
+                  </figure>
+                )}
                 <span className="inline-flex items-center gap-2 rounded-full border border-background/25 px-6 py-3 text-[14px] tracking-[0.02em] transition-colors duration-500 group-hover:border-[#e9d3d8] group-hover:text-[#e9d3d8]">
                   {meridianFeature.linkLabel}
                   <ArrowUpRight size={16} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -1,6 +1,7 @@
 // ✏️ Profile photo. To change it, replace src/assets/lorna-portrait.jpg
 // (keep the same name), or import a different file here.
 import portraitImg from "@/assets/lorna-portrait.jpg";
+import meridianHomeImg from "@/assets/meridian-home.jpg";
 // ✏️ Artwork images (Studio section). Add new files to src/assets/art/ and import them here.
 import artViolinAndLilies from "@/assets/art/violin-and-lilies.jpg";
 import artRabbitBetweenUs from "@/assets/art/the-rabbit-between-us.jpg";
@@ -200,6 +201,8 @@ export const meridianFeature = {
   vision:
     "In ancient Greece, paideia meant the shaping of citizens who could think for themselves. The Meridian carries that idea into the present: ideas argued clearly and honestly in the open, so that being informed is not a privilege but a habit.",
   linkLabel: "readthemeridian.org",
+  // ✏️ Preview of The Meridian's homepage. Replace src/assets/meridian-home.jpg to update it.
+  preview: meridianHomeImg,
 };
 
 // ✏️ STUDIO — your artwork (Poiesis Studio).
