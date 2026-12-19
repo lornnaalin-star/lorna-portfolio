@@ -193,7 +193,12 @@ export const writingIntro = {
 export const meridianFeature = {
   label: "Currently building",
   title: "The Meridian",
-  body: "A publication I’m building to promote public thinking — a small institution that brings ideas out of closed rooms and into the open, where anyone can join the conversation.",
+  body: "An editorial publication I’m building to promote public thinking — a small institution that brings ideas out of closed rooms and into the open, where anyone can join the conversation.",
+  // ✏️ The vision — shown as a short passage on the card.
+  visionQuote: "Democracy dies in darkness.",
+  visionQuoteSource: "The Washington Post",
+  vision:
+    "The ancient Greeks had a word for its light: paideia, the shaping of citizens who can think for themselves. Like the great newspapers, The Meridian is an editorial publication, but its work is public thinking: ideas argued clearly and honestly in the open, so that being informed is not a privilege but a habit.",
   linkLabel: "readthemeridian.org",
 };
 

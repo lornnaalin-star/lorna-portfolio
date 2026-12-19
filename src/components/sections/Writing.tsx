@@ -129,6 +129,24 @@ export default function Writing() {
                   <em className="text-[#e9d3d8]">{meridianFeature.title.split(" ").slice(-1)}</em>
                 </h3>
                 <p className="mt-6 max-w-lg text-[16px] leading-relaxed text-background/70">{meridianFeature.body}</p>
+                {meridianFeature.vision && (
+                  <div className="mt-10 max-w-xl border-l border-[#e9d3d8]/40 pl-6">
+                    <p className="text-[10px] tracking-[0.3em] text-background/50 uppercase">The vision</p>
+                    {meridianFeature.visionQuote && (
+                      <p className="mt-4 font-serif text-3xl leading-tight font-light text-[#e9d3d8] italic md:text-4xl">
+                        “{meridianFeature.visionQuote}”
+                      </p>
+                    )}
+                    {meridianFeature.visionQuoteSource && (
+                      <p className="mt-2 text-[11px] tracking-[0.18em] text-background/50 uppercase">
+                        — {meridianFeature.visionQuoteSource}
+                      </p>
+                    )}
+                    <p className="mt-4 font-serif text-lg leading-relaxed text-background/80 italic md:text-xl">
+                      {meridianFeature.vision}
+                    </p>
+                  </div>
+                )}
               </div>
               <div className="md:col-span-4 md:justify-self-end">
                 <span className="inline-flex items-center gap-2 rounded-full border border-background/25 px-6 py-3 text-[14px] tracking-[0.02em] transition-colors duration-500 group-hover:border-[#e9d3d8] group-hover:text-[#e9d3d8]">
