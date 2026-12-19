@@ -94,7 +94,7 @@ export const hero = {
     { label: "University", value: "University of Pennsylvania ’26 · Economics & Political Science" },
     { label: "Thinking about", value: "Why some institutions earn trust" },
     { label: "Building", value: "The Meridian" },
-    { label: "Reading", value: "Anything with footnotes" },
+    { label: "Writing", value: "Bringing Love to Politics" },
   ],
 };
 
