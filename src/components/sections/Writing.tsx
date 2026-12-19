@@ -137,11 +137,6 @@ export default function Writing() {
                         “{meridianFeature.visionQuote}”
                       </p>
                     )}
-                    {meridianFeature.visionQuoteSource && (
-                      <p className="mt-2 text-[11px] tracking-[0.18em] text-background/50 uppercase">
-                        — {meridianFeature.visionQuoteSource}
-                      </p>
-                    )}
                     <p className="mt-4 font-serif text-lg leading-relaxed text-background/80 italic md:text-xl">
                       {meridianFeature.vision}
                     </p>
