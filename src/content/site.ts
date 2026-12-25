@@ -347,8 +347,8 @@ export const marginalia = [
     text: "I love saying “you two should meet.” Lately I’ve been wondering about the third person, the one I don’t know well enough to think of. How much of what we call merit depends on coming to mind at the right moment?",
   },
   {
-    title: "On public time",
-    text: "A form takes ten minutes to fill out. The office that accepts it closes at four. Somewhere in the cost of that policy belongs an afternoon’s lost wages.",
+    title: "On changing our minds",
+    text: "When a friend says, “I was wrong,” I often trust them a little more. What would it take for a government to say the same thing and earn the same response?",
   },
   {
     title: "On drawing a face",
