@@ -54,7 +54,7 @@ export const links = {
 
 // ✏️ Top navigation. `id` must match the section id on the page.
 export const navItems = [
-  { id: "daydream", label: "Daydream" },
+  { id: "daydream", label: "Intro" },
   { id: "rooms", label: "Rooms" },
   { id: "fields", label: "Fields" },
   { id: "marginalia", label: "Marginalia" },
