@@ -355,7 +355,7 @@ export const marginalia = [
     text: "The temptation is to draw the second eye to match the first. Give in to it and you can make a perfectly lovely face that looks a little less like the person sitting in front of you.",
   },
   {
-    title: "Public Inquiries",
+    title: "On knowledge and experience",
     text: "Now that AI can give millions of people an answer in seconds, is knowledge itself a good we can share, or must each of us arrive at it through our own experience and judgment?",
   },
 ];
