@@ -1,3 +1,4 @@
+import Marginalia from "@/components/sections/Marginalia";
 import Hero from "@/components/sections/Hero";
 import Rooms from "@/components/sections/Rooms";
 import Fields from "@/components/sections/Fields";
@@ -8,7 +9,7 @@ import { usePageTitle } from "@/lib/usePageTitle";
 import { profile } from "@/content/site";
 
 // The homepage is one continuous walk through the "mind":
-// Daydream → Rooms → Fields → Writing → Studio → Connect.
+// Daydream → Rooms → Fields → Marginalia → Writing → Studio → Connect.
 // Reorder or remove sections here.
 export default function Index() {
   usePageTitle(profile.metaTitle);
@@ -17,6 +18,7 @@ export default function Index() {
       <Hero />
       <Rooms />
       <Fields />
+      <Marginalia />
       <Writing />
       <Studio />
       <Connect />

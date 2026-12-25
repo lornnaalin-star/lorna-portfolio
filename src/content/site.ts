@@ -57,6 +57,7 @@ export const navItems = [
   { id: "daydream", label: "Daydream" },
   { id: "rooms", label: "Rooms" },
   { id: "fields", label: "Fields" },
+  { id: "marginalia", label: "Marginalia" },
   { id: "writing", label: "Writing" },
   { id: "studio", label: "Studio" },
   { id: "connect", label: "Connect" },
@@ -73,7 +74,7 @@ export const hero = {
     after: "they rarely share.",
   },
   intro:
-    "I’m Lorna. I let my mind wander between policy, capital, institutions, and culture — and write down what I find.",
+    "I’m Lorna. I’m fascinated by the distance between human intentions and institutional outcomes. How compassion becomes policy, how belief becomes capital, and how ideas acquire the power to shape the lives of strangers.",
   primaryCta: { label: "Ask for an introduction", href: links.introduction },
   // Shows "Read The Meridian" once links.meridian is set; until then, points to your writing.
   secondaryCta: links.meridian
@@ -167,13 +168,12 @@ export const fieldsIntro = {
 };
 
 export const fields: Field[] = [
-  { name: "Institutions", question: "What makes a rule feel legitimate to the people who live under it?" },
-  { name: "Markets", question: "When do prices tell the truth — and when do they tell us what we want to hear?" },
-  { name: "Power", question: "Who sets the agenda before anyone gets to vote on it?" },
-  { name: "Human behavior", question: "Why do reasonable people make the same unreasonable choices?" },
-  { name: "Belonging", question: "What do we owe the groups that make us who we are?" },
-  { name: "Narrative", question: "How does a story become a policy, a company, a movement?" },
-  { name: "Innovation", question: "What has to be true for something new to be allowed to exist?" },
+  { name: "Institutions", question: "Can an institution be compassionate without becoming arbitrary?" },
+  { name: "Markets", question: "What does a market know that a government cannot?" },
+  { name: "Power", question: "Who benefits when a political question becomes a technical one?" },
+  { name: "Ambition", question: "When did ambition become a substitute for imagination?" },
+  { name: "Love", question: "Can love survive the process of becoming public policy?" },
+  { name: "Value", question: "What do we lose when everything valuable becomes measurable?" },
 ];
 
 // ✏️ WRITING — editorial archive. Replace placeholders as you publish.
@@ -340,3 +340,18 @@ export const connectLinks = [
 export const footer = {
   line: "Designed as a place to wander. Built with care in Philadelphia.",
 };
+
+export const marginalia = [
+  {
+    title: "On introductions",
+    text: "I love saying “you two should meet.” Lately I’ve been wondering about the third person, the one I don’t know well enough to think of. How much of what we call merit depends on coming to mind at the right moment?",
+  },
+  {
+    title: "On public time",
+    text: "A form takes ten minutes to fill out. The office that accepts it closes at four. Somewhere in the cost of that policy belongs an afternoon’s lost wages.",
+  },
+  {
+    title: "On drawing a face",
+    text: "The temptation is to draw the second eye to match the first. Give in to it and you can make a perfectly lovely face that looks a little less like the person sitting in front of you.",
+  },
+];

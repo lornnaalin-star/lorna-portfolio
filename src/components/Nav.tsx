@@ -55,7 +55,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {navItems.map((item) => {
             const isActive = isHome && active === item.id;
             return (
@@ -84,7 +84,7 @@ export default function Nav() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="rounded-full border border-border p-2 text-foreground md:hidden"
+          className="rounded-full border border-border p-2 text-foreground lg:hidden"
         >
           {open ? <X size={18} strokeWidth={1.5} /> : <Menu size={18} strokeWidth={1.5} />}
         </button>
@@ -92,8 +92,8 @@ export default function Nav() {
 
       {/* Mobile menu */}
       <div
-        className={`overflow-hidden border-border bg-background/95 backdrop-blur-xl transition-[max-height,opacity] duration-500 md:hidden ${
-          open ? "max-h-96 border-b opacity-100" : "max-h-0 opacity-0"
+        className={`overflow-hidden border-border bg-background/95 backdrop-blur-xl transition-[max-height,opacity] duration-500 lg:hidden ${
+          open ? "max-h-[calc(100dvh-5rem)] overflow-y-auto border-b opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <ul className="flex flex-col px-6 py-4">
