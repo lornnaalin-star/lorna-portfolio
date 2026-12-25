@@ -172,7 +172,6 @@ export const fields: Field[] = [
   { name: "Markets", question: "What does a market know that a government cannot?" },
   { name: "Power", question: "Who benefits when a political question becomes a technical one?" },
   { name: "Ambition", question: "When did ambition become a substitute for imagination?" },
-  { name: "Love", question: "Can love survive the process of becoming public policy?" },
   { name: "Value", question: "What do we lose when everything valuable becomes measurable?" },
 ];
 
