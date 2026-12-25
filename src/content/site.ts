@@ -74,7 +74,7 @@ export const hero = {
     after: "they rarely share.",
   },
   intro:
-    "I’m Lorna. I’m fascinated by the distance between human intentions and institutional outcomes. How compassion becomes policy, how belief becomes capital, and how ideas acquire the power to shape the lives of strangers.",
+    "I’m Lorna. I’m fascinated by the distance between human intentions and institutional outcomes. How compassion becomes policy, how belief becomes capital, and how ideas acquire the power to shape the lives of people.",
   primaryCta: { label: "Ask for an introduction", href: links.introduction },
   // Shows "Read The Meridian" once links.meridian is set; until then, points to your writing.
   secondaryCta: links.meridian
