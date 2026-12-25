@@ -80,7 +80,7 @@ export const hero = {
     ? { label: "Read The Meridian", href: links.meridian }
     : { label: "Read my writing", href: "#writing" },
   quote: {
-    text: "The best conversations happen in doorways — half in one room, already curious about the next.",
+    text: "My favorite moment in a conversation is when I think, ‘You two should meet.’",
     attribution: "from a notebook, somewhere between Locust Walk and Wall Street",
   },
   portrait: {
