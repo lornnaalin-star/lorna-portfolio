@@ -81,7 +81,7 @@ export const hero = {
     ? { label: "Read The Meridian", href: links.meridian }
     : { label: "Read my writing", href: "#writing" },
   quote: {
-    text: "My favorite moment in a conversation is when I think, ‘You two should meet.’",
+    text: "The world is whole. It is our understanding of it that arrives in disciplines.",
     attribution: "from a notebook, somewhere between Locust Walk and Wall Street",
   },
   portrait: {
