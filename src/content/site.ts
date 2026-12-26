@@ -1,3 +1,5 @@
+import wallStreetImg from "@/assets/wall-street.webp";
+import senateImg from "@/assets/senate.webp";
 // ✏️ Profile photo. To change it, replace src/assets/lorna-portrait.jpg
 // (keep the same name), or import a different file here.
 import portraitImg from "@/assets/lorna-portrait.jpg";
@@ -103,6 +105,7 @@ export const hero = {
 
 // ✏️ ROOMS — the spaces you move through.
 export type Room = {
+  photo?: { src: string; alt: string };
   name: string;
   /** one-line descriptor shown under the name */
   tagline: string;
@@ -113,45 +116,44 @@ export type Room = {
 export const roomsIntro = {
   eyebrow: "II · Rooms",
   title: "The rooms I move through",
-  body: "Each has its own language, its own unspoken rules, and its own way of deciding what matters. I try to learn them well enough to carry ideas between them.",
+  body: "I move from room to room, gathering perspective along the way. A question I leave one room with often finds its answer in another.",
 };
 
 export const rooms: Room[] = [
   {
-    name: "Finance",
-    tagline: "Where risk gets a price",
+    name: "Penn",
+    tagline: "Economics & Political Science",
     reflection:
-      "Markets are stories people agree to believe at a number. I’m interested in who gets to tell them.",
+      "At Penn, I learned to read a budget twice. Once to see where the money goes, and again to ask who had a say.",
   },
   {
-    name: "Policy",
-    tagline: "Where intention meets design",
+    name: "U.S. Senate",
+    photo: { src: senateImg, alt: "Lorna shaking hands in a U.S. Senate office" },
+    tagline: "Public policy",
     reflection:
-      "Good policy is a kind of empathy at scale — imagining the person on the other end of the rule.",
+      "A single word in a bill can decide who qualifies for help. I think about the people on either side of that word.",
+  },
+  {
+    name: "Wall Street",
+    photo: { src: wallStreetImg, alt: "Group portrait beneath an American flag in a Wall Street lobby" },
+    tagline: "Finance",
+    reflection:
+      "Every investment is a vote for one possible future. I wonder which futures never make it into the room.",
+  },
+];
+
+export const practiceRooms = [
+  {
+    name: "Startups",
+    reflection: "Meeting Beli’s CEO left me wondering how an app can capture the difference between “This restaurant is good” and “You’d love this place.”",
   },
   {
     name: "Media",
-    tagline: "Where attention is allocated",
-    reflection:
-      "What we notice shapes what we fund, fix and forgive. Framing is never neutral.",
+    reflection: "At The Meridian, I keep thinking about the distance between the person who lives a story and the person who gets to tell it.",
   },
   {
-    name: "Startups",
-    tagline: "Where conviction precedes proof",
-    reflection:
-      "Founders build in the gap between what is and what could be. I love sitting in that gap with them.",
-  },
-  {
-    name: "Culture",
-    tagline: "Where taste becomes meaning",
-    reflection:
-      "Culture moves before institutions do. It is the early signal, if you know how to listen.",
-  },
-  {
-    name: "Community",
-    tagline: "Where people become a ‘we’",
-    reflection:
-      "Every lasting thing I’ve seen started with a small group of people who trusted each other first.",
+    name: "Nonprofit work",
+    reflection: "My nonprofit work began in high school. I still wonder who gets to decide what a community needs.",
   },
 ];
 

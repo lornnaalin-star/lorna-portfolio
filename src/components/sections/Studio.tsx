@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, Pause, Play, X } from "lucide-react";
 import { artworks, links, studioIntro, type Artwork } from "@/content/site";
 import "./Studio.css";
 
@@ -130,6 +130,40 @@ export default function Studio() {
   const [open, setOpen] = useState(false);
   const start = useRef<number | null>(null);
   const count = pieces.length;
+  const wall = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPlaying(!motion.matches);
+    update();
+    motion.addEventListener("change", update);
+    return () => motion.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    if (!wall.current) return;
+    let inView = false;
+    const update = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= 0.5;
+      update();
+    }, { threshold: 0.5 });
+    observer.observe(wall.current);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [count]);
+
+  useEffect(() => {
+    if (!playing || !visible || open || count < 2) return;
+    const timer = window.setInterval(() => select(i => (i + 1) % count), 5000);
+    return () => window.clearInterval(timer);
+  }, [playing, visible, open, count]);
+
   if (!count) return null;
   const index = selected % count;
   const current = pieces[index];
@@ -138,7 +172,11 @@ export default function Studio() {
   return (
     <section id="studio" aria-label={studioIntro.title}
       className="relative border-y border-border py-20 md:py-24"
+      onFocus={(event) => {
+        if (!event.target.closest("[data-playback]")) setPlaying(false);
+      }}
       onKeyDown={(event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") setPlaying(false);
         if (event.key === "ArrowLeft") move(-1);
         if (event.key === "ArrowRight") move(1);
       }}
@@ -154,13 +192,16 @@ export default function Studio() {
       </div>
 
       <Reveal>
-        <div className="studio-wall"
+        <div ref={wall} className="studio-wall"
           onTouchStart={(e) => { start.current = e.touches[0].clientX; }}
           onTouchCancel={() => { start.current = null; }}
           onTouchEnd={(e) => {
             if (start.current === null) return;
             const distance = start.current - e.changedTouches[0].clientX;
-            if (Math.abs(distance) > 48) move(Math.sign(distance));
+            if (Math.abs(distance) > 48) {
+              setPlaying(false);
+              move(Math.sign(distance));
+            }
             start.current = null;
           }}
         >
@@ -187,9 +228,11 @@ export default function Studio() {
 
       <div className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 text-center">
         <button className="studio-arrow" aria-label="Previous artwork" onClick={() => move(-1)}><ArrowLeft size={20} /></button>
-        <div aria-live="polite" aria-atomic="true">
+        <div className="text-center">
           <p className="text-[11px] tracking-[0.24em] text-accent tabular-nums">{String(index + 1).padStart(2, "0")} / {count}</p>
-          <h3 key={index} className="studio-caption mt-2 font-serif text-3xl italic md:text-4xl">{current.title}</h3>
+          <div aria-live={playing ? "off" : "polite"}>
+            <h3 key={index} className="studio-caption mt-2 font-serif text-3xl italic md:text-4xl">{current.title}</h3>
+          </div>
           <button onClick={() => setOpen(true)} className="inline-flex items-center gap-2 py-3 text-xs tracking-wide hover:text-accent">
             <Maximize2 size={14} /> View artwork &amp; story
           </button>
@@ -197,6 +240,13 @@ export default function Studio() {
         <button className="studio-arrow" aria-label="Next artwork" onClick={() => move(1)}><ArrowRight size={20} /></button>
       </div>
 
+      {count > 1 && (
+        <button type="button" data-playback onClick={() => setPlaying(value => !value)}
+          className="mx-auto flex min-h-11 items-center gap-2 text-xs tracking-wide text-accent hover:underline">
+          {playing ? <Pause size={14} /> : <Play size={14} />}
+          {playing ? "Pause slideshow" : "Play slideshow"}
+        </button>
+      )}
       <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2 px-4" role="group" aria-label="Artwork index">
         {pieces.map((art, i) => (
           <button key={art.title + i} aria-label={`Select ${art.title}`} aria-pressed={index === i}

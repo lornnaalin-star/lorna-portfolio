@@ -1,0 +1,38 @@
+@media (prefers-reduced-motion: no-preference) {
+  #rooms .is-visible .room-arch path {
+    stroke-dasharray: 1;
+    animation: trace-arch 1.6s ease-in-out both;
+  }
+
+  #rooms .is-visible .room-arch img {
+    animation: open-arch 1.45s cubic-bezier(.22,.68,.3,1) both;
+  }
+
+  #rooms .is-visible .room-symbol {
+    stroke-dasharray: 80;
+    animation: sketch-symbol 1.6s ease-out both;
+  }
+
+  #rooms .is-visible:nth-child(2) :is(.room-arch path, .room-arch img, .room-symbol) {
+    animation-delay: .3s;
+  }
+
+  #rooms .is-visible:nth-child(3) :is(.room-arch path, .room-arch img, .room-symbol) {
+    animation-delay: .6s;
+  }
+}
+
+@keyframes trace-arch {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes open-arch {
+  from { clip-path: inset(100% 0 0 round 80px 80px 8px 8px); }
+  to { clip-path: inset(0 round 80px 80px 8px 8px); }
+}
+
+@keyframes sketch-symbol {
+  from { stroke-dashoffset: 80; }
+  to { stroke-dashoffset: 0; }
+}
