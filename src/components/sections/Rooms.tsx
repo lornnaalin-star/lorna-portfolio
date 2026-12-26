@@ -43,6 +43,14 @@ export default function Rooms() {
                     <Icon aria-hidden className="room-symbol shrink-0 text-accent" strokeWidth={1.2} />
                     {room.name}
                   </h4>
+                  {room.photo && (
+                    <img
+                      src={room.photo.src}
+                      alt={room.photo.alt}
+                      loading="lazy"
+                      className="float-left mr-4 mb-2 w-24 rounded-lg shadow-sm motion-safe:-rotate-2 motion-safe:transition-transform hover:rotate-0 sm:max-lg:float-none"
+                    />
+                  )}
                   <p className="text-[15px] leading-relaxed text-foreground/75">{room.reflection}</p>
                 </article>
               </Reveal>

@@ -1,3 +1,5 @@
+import pennImg from "@/assets/penn.webp";
+import beliImg from "@/assets/beli.webp";
 import wallStreetImg from "@/assets/wall-street.webp";
 import senateImg from "@/assets/senate.webp";
 // ✏️ Profile photo. To change it, replace src/assets/lorna-portrait.jpg
@@ -122,6 +124,7 @@ export const roomsIntro = {
 export const rooms: Room[] = [
   {
     name: "Penn",
+    photo: { src: pennImg, alt: "Lorna holding flowers at her Penn graduation" },
     tagline: "Economics & Political Science",
     reflection:
       "At Penn, I learned to read a budget twice. Once to see where the money goes, and again to ask who had a say.",
@@ -145,6 +148,7 @@ export const rooms: Room[] = [
 export const practiceRooms = [
   {
     name: "Startups",
+    photo: { src: beliImg, alt: "Lorna with Beli’s CEO" },
     reflection: "Meeting Beli’s CEO left me wondering how an app can capture the difference between “This restaurant is good” and “You’d love this place.”",
   },
   {
