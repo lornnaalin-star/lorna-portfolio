@@ -1,3 +1,4 @@
+import AppProject from "@/components/sections/AppProject";
 import Marginalia from "@/components/sections/Marginalia";
 import Hero from "@/components/sections/Hero";
 import Rooms from "@/components/sections/Rooms";
@@ -15,6 +16,7 @@ export default function Index() {
     <>
       <Hero />
       <Rooms />
+      <AppProject />
       <Fields />
       <Marginalia />
       <Writing />

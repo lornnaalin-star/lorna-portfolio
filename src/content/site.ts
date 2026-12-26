@@ -61,6 +61,7 @@ export const links = {
 export const navItems = [
   { id: "daydream", label: "Intro" },
   { id: "rooms", label: "Rooms" },
+  { id: "app", label: "Building" },
   { id: "fields", label: "Fields" },
   { id: "marginalia", label: "Marginalia" },
   { id: "writing", label: "Writing" },
