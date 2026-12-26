@@ -64,8 +64,8 @@ export const navItems = [
   { id: "fields", label: "Fields" },
   { id: "marginalia", label: "Marginalia" },
   { id: "writing", label: "Writing" },
-  { id: "studio", label: "Studio" },
   { id: "connect", label: "Connect" },
+  { id: "studio", label: "Studio" },
 ] as const;
 
 // ✏️ HERO (Daydream)
@@ -235,9 +235,9 @@ export type Artwork = {
 };
 
 export const studioIntro = {
-  eyebrow: "V · Studio",
+  eyebrow: "VI · Studio · Just for fun",
   title: "Poiesis Studio",
-  body: "Poiesis is the Greek word for bringing something into being. This is where I make things with my hands instead of words — and behind every piece is a story.",
+  body: "One last room before you go. This is where I make things for the fun of it. Pick a piece to hear its story, or let me surprise you.",
   handle: "@poiesis_studio",
 };
 
@@ -326,7 +326,7 @@ export const artworks: Artwork[] = [
 
 // ✏️ CONNECT
 export const connectIntro = {
-  eyebrow: "VI · Connect",
+  eyebrow: "V · Connect",
   title: "Come say hello",
   body: "I’m always glad to meet people building, writing or wondering about something. If you think I should know someone — or someone should know you — I’d love to make the introduction.",
   signoff: "Warmly, Lorna",

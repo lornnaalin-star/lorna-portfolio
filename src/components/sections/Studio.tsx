@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, Pause, Play, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, Pause, Play, Shuffle, X } from "lucide-react";
 import { artworks, links, studioIntro, type Artwork } from "@/content/site";
 import "./Studio.css";
 
@@ -241,11 +241,21 @@ export default function Studio() {
       </div>
 
       {count > 1 && (
-        <button type="button" data-playback onClick={() => setPlaying(value => !value)}
-          className="mx-auto flex min-h-11 items-center gap-2 text-xs tracking-wide text-accent hover:underline">
-          {playing ? <Pause size={14} /> : <Play size={14} />}
-          {playing ? "Pause slideshow" : "Play slideshow"}
-        </button>
+        <div className="flex justify-center gap-6 text-xs tracking-wide text-accent">
+          <button type="button" data-playback onClick={() => setPlaying(value => !value)}
+            className="flex min-h-11 items-center gap-2 hover:underline">
+            {playing ? <Pause size={14} /> : <Play size={14} />}
+            {playing ? "Pause slideshow" : "Play slideshow"}
+          </button>
+          <button type="button" className="group flex min-h-11 items-center gap-2 hover:underline"
+            onClick={() => {
+              setPlaying(false);
+              move(1 + Math.floor(Math.random() * (count - 1)));
+            }}>
+            <Shuffle size={14} className="motion-safe:transition-transform motion-safe:group-hover:-rotate-12" />
+            Surprise me
+          </button>
+        </div>
       )}
       <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2 px-4" role="group" aria-label="Artwork index">
         {pieces.map((art, i) => (

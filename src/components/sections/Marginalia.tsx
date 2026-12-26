@@ -11,7 +11,7 @@ export default function Marginalia() {
           </div>
           <h2 className="mt-5 font-serif text-6xl italic">Marginalia</h2>
           <p className="mt-4 max-w-64 text-pretty text-sm leading-7 text-foreground/75">
-            Somewhere between a private notebook and a public library. The margins are yours, too.
+            This is my private notebook and public library. The margins are yours, too.
           </p>
         </div>
         <div className="border-b border-accent/25">

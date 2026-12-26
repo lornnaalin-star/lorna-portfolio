@@ -9,9 +9,6 @@ import Connect from "@/components/sections/Connect";
 import { usePageTitle } from "@/lib/usePageTitle";
 import { profile } from "@/content/site";
 
-// The homepage is one continuous walk through the "mind":
-// Daydream → Rooms → Fields → Marginalia → Writing → Studio → Philosophy → Connect.
-// Reorder or remove sections here.
 export default function Index() {
   usePageTitle(profile.metaTitle);
   return (
@@ -21,9 +18,9 @@ export default function Index() {
       <Fields />
       <Marginalia />
       <Writing />
-      <Studio />
       <Philosophy />
       <Connect />
+      <Studio />
     </>
   );
 }
