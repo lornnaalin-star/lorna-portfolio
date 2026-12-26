@@ -128,7 +128,7 @@ export const rooms: Room[] = [
     photo: { src: pennImg, alt: "Lorna holding flowers at her Penn graduation" },
     tagline: "Economics & Political Science",
     reflection:
-      "At Penn, I studied economics and political science. One question stayed with me. When a system works as designed, who had the power to design it?",
+      "Studying economics and political science at Penn taught me to look for power in the rules of a system. Who gets to write them, and who has to live by them?",
   },
   {
     name: "U.S. Senate",
@@ -159,7 +159,7 @@ export const practiceRooms = [
   },
   {
     name: "Nonprofit work",
-    reflection: "I started working with nonprofits in high school. When I think about social impact, I wonder what people in the community would say changed for them.",
+    reflection: "My nonprofit work began in high school. When we talk about social impact, I still wonder who gets to decide what a community needs.",
   },
 ];
 
