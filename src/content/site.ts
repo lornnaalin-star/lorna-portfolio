@@ -1,3 +1,4 @@
+import meridianLogo from "@/assets/meridian-logo.svg";
 import pennImg from "@/assets/penn.webp";
 import beliImg from "@/assets/beli.webp";
 import wallStreetImg from "@/assets/wall-street.webp";
@@ -127,7 +128,7 @@ export const rooms: Room[] = [
     photo: { src: pennImg, alt: "Lorna holding flowers at her Penn graduation" },
     tagline: "Economics & Political Science",
     reflection:
-      "At Penn, I learned to read a budget twice. Once to see where the money goes, and again to ask who had a say.",
+      "At Penn, studying political economy taught me to look for power in the rules of a system. Who gets to write them, and who has to live by them?",
   },
   {
     name: "U.S. Senate",
@@ -153,6 +154,7 @@ export const practiceRooms = [
   },
   {
     name: "Media",
+    photo: { src: meridianLogo, alt: "The Meridian logo" },
     reflection: "At The Meridian, I keep thinking about the distance between the person who lives a story and the person who gets to tell it.",
   },
   {
