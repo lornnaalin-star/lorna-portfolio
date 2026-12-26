@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, Pause, Play, Shuffle, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, Shuffle, X } from "lucide-react";
 import { artworks, links, studioIntro, type Artwork } from "@/content/site";
 import "./Studio.css";
 
@@ -131,12 +131,15 @@ export default function Studio() {
   const start = useRef<number | null>(null);
   const count = pieces.length;
   const wall = useRef<HTMLDivElement>(null);
-  const [playing, setPlaying] = useState(false);
+  const [motionAllowed, setMotionAllowed] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const playing = motionAllowed && !focused && !hovered;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setPlaying(!motion.matches);
+    const update = () => setMotionAllowed(!motion.matches);
     update();
     motion.addEventListener("change", update);
     return () => motion.removeEventListener("change", update);
@@ -160,9 +163,9 @@ export default function Studio() {
 
   useEffect(() => {
     if (!playing || !visible || open || count < 2) return;
-    const timer = window.setInterval(() => select(i => (i + 1) % count), 5000);
-    return () => window.clearInterval(timer);
-  }, [playing, visible, open, count]);
+    const timer = window.setTimeout(() => select(i => (i + 1) % count), 5000);
+    return () => window.clearTimeout(timer);
+  }, [playing, visible, open, count, selected]);
 
   if (!count) return null;
   const index = selected % count;
@@ -172,11 +175,11 @@ export default function Studio() {
   return (
     <section id="studio" aria-label={studioIntro.title}
       className="relative border-y border-border py-20 md:py-24"
-      onFocus={(event) => {
-        if (!event.target.closest("[data-playback]")) setPlaying(false);
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
       onKeyDown={(event) => {
-        if (event.key === "ArrowLeft" || event.key === "ArrowRight") setPlaying(false);
         if (event.key === "ArrowLeft") move(-1);
         if (event.key === "ArrowRight") move(1);
       }}
@@ -193,13 +196,14 @@ export default function Studio() {
 
       <Reveal>
         <div ref={wall} className="studio-wall"
+          onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+          onPointerLeave={() => setHovered(false)}
           onTouchStart={(e) => { start.current = e.touches[0].clientX; }}
           onTouchCancel={() => { start.current = null; }}
           onTouchEnd={(e) => {
             if (start.current === null) return;
             const distance = start.current - e.changedTouches[0].clientX;
             if (Math.abs(distance) > 48) {
-              setPlaying(false);
               move(Math.sign(distance));
             }
             start.current = null;
@@ -242,14 +246,8 @@ export default function Studio() {
 
       {count > 1 && (
         <div className="flex justify-center gap-6 text-xs tracking-wide text-accent">
-          <button type="button" data-playback onClick={() => setPlaying(value => !value)}
-            className="flex min-h-11 items-center gap-2 hover:underline">
-            {playing ? <Pause size={14} /> : <Play size={14} />}
-            {playing ? "Pause slideshow" : "Play slideshow"}
-          </button>
           <button type="button" className="group flex min-h-11 items-center gap-2 hover:underline"
             onClick={() => {
-              setPlaying(false);
               move(1 + Math.floor(Math.random() * (count - 1)));
             }}>
             <Shuffle size={14} className="motion-safe:transition-transform motion-safe:group-hover:-rotate-12" />

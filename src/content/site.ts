@@ -128,7 +128,7 @@ export const rooms: Room[] = [
     photo: { src: pennImg, alt: "Lorna holding flowers at her Penn graduation" },
     tagline: "Economics & Political Science",
     reflection:
-      "At Penn, studying political economy taught me to look for power in the rules of a system. Who gets to write them, and who has to live by them?",
+      "At Penn, I studied economics and political science. One question stayed with me. When a system works as designed, who had the power to design it?",
   },
   {
     name: "U.S. Senate",
@@ -159,7 +159,7 @@ export const practiceRooms = [
   },
   {
     name: "Nonprofit work",
-    reflection: "My nonprofit work began in high school. I still wonder who gets to decide what a community needs.",
+    reflection: "I started working with nonprofits in high school. When I think about social impact, I wonder what people in the community would say changed for them.",
   },
 ];
 
@@ -235,9 +235,9 @@ export type Artwork = {
 };
 
 export const studioIntro = {
-  eyebrow: "VI · Studio · Just for fun",
+  eyebrow: "VI · Studio",
   title: "Poiesis Studio",
-  body: "One last room before you go. This is where I make things for the fun of it. Pick a piece to hear its story, or let me surprise you.",
+  body: "Poiesis is the Greek word for bringing something into being. This is where I make things with my hands instead of words — and behind every piece is a story.",
   handle: "@poiesis_studio",
 };
 
