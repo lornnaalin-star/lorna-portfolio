@@ -74,7 +74,7 @@ export const hero = {
     after: "they rarely share.",
   },
   intro:
-    "I’m Lorna. I’m fascinated by the distance between human intentions and institutional outcomes. How compassion becomes policy, how belief becomes capital, and how ideas acquire the power to shape the lives of people.",
+    "I’m Lorna. I follow ideas as they change hands, from a conversation to a conviction, from a line in a budget to a day in someone’s life.",
   callCta: { label: "Book a call", href: "https://calendly.com/lornnaalin/30min" },
   primaryCta: { label: "Ask for an introduction", href: links.introduction },
   // Shows "Read The Meridian" once links.meridian is set; until then, points to your writing.
@@ -352,7 +352,7 @@ export const marginalia = [
   },
   {
     title: "On drawing a face",
-    text: "The temptation is to draw the second eye to match the first. Give in to it and you can make a perfectly lovely face that looks a little less like the person sitting in front of you.",
+    text: "When I draw a face, I’m tempted to make the second eye match the first. A few strokes and the face is more symmetrical, the likeness less true. How often do we lose sight of someone by trying to make them fit our idea of perfection?",
   },
   {
     title: "On knowledge and experience",

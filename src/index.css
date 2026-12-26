@@ -199,3 +199,19 @@
     animation: none !important;
   }
 }
+
+/* Keep the browser frame fixed while the page scrolls to the stories and back. */
+@media (prefers-reduced-motion: no-preference) {
+  .meridian-page {
+    aspect-ratio: 2 / 1;
+  }
+
+  .meridian-preview.is-visible .meridian-page img {
+    animation: meridian-read 4.8s 1s ease-in-out;
+  }
+
+  @keyframes meridian-read {
+    0%, 100% { transform: translateY(0); }
+    40%, 65% { transform: translateY(-20%); }
+  }
+}

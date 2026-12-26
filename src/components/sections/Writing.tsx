@@ -165,30 +165,34 @@ export default function Writing() {
 
             {meridianFeature.preview && (
               // The Meridian's homepage, rising out of the card at a gentle tilt
-              <div className="relative mt-14 -mb-12 [perspective:1600px] md:mt-16 md:-mb-16">
+              <Reveal className="meridian-preview relative mt-14 -mb-12 [perspective:1600px] md:mt-16 md:-mb-16">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-x-[10%] top-6 h-2/3 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(204,200,240,0.35),transparent_70%)] blur-2xl"
                 />
-                <figure className="relative mx-auto w-full max-w-4xl origin-bottom overflow-hidden rounded-t-xl border border-b-0 border-background/20 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)] transition-transform duration-[900ms] ease-out [transform:rotateX(14deg)] group-hover:[transform:rotateX(4deg)_translateY(-6px)]">
+                <figure className="relative mx-auto w-full max-w-4xl origin-bottom overflow-hidden rounded-t-xl border border-b-0 border-background/20 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)] transition-transform duration-[900ms] ease-out [transform:rotateX(14deg)] motion-safe:group-hover:[transform:rotateX(4deg)_translateY(-6px)]">
                   <div className="flex items-center gap-2 border-b border-black/5 bg-[#ece8e3] px-4 py-2.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#e0786f]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#e3b65b]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#7fbf6a]" />
-                    <span className="mx-auto rounded-md bg-white/70 px-10 py-0.5 text-[11px] tracking-[0.04em] text-black/50">
+                    <span className="mx-auto rounded-md bg-white/70 px-2 sm:px-10 py-0.5 text-[11px] tracking-[0.04em] text-black/50">
                       {meridianFeature.linkLabel}
                     </span>
                   </div>
-                  <img
-                    src={meridianFeature.preview}
-                    alt="The Meridian homepage: “At the intersection of people & ideas”"
-                    loading="lazy"
-                    className="block w-full"
-                  />
+                  <div className="meridian-page overflow-hidden">
+                    <img
+                      src={meridianFeature.preview}
+                      alt="The Meridian homepage and latest stories"
+                      width={1280}
+                      height={800}
+                      loading="lazy"
+                      className="block w-full"
+                    />
+                  </div>
                   {/* fade the bottom of the page into the card */}
-                  <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-foreground to-transparent" />
+                  <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-foreground/60 to-transparent" />
                 </figure>
-              </div>
+              </Reveal>
             )}
           </a>
         </Reveal>

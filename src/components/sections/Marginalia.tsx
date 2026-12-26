@@ -7,11 +7,11 @@ export default function Marginalia() {
       <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
         <div>
           <div className="flex items-center gap-3 text-xs tracking-[0.2em] text-accent uppercase">
-            <Feather size={19} strokeWidth={1.4} aria-hidden /> From my notebook
+            <Feather size={19} strokeWidth={1.4} aria-hidden /> Open pages
           </div>
           <h2 className="mt-5 font-serif text-6xl italic">Marginalia</h2>
-          <p className="mt-4 max-w-64 text-sm leading-7 text-foreground/75">
-            Small observations I keep coming back to, still in pencil.
+          <p className="mt-4 max-w-64 text-pretty text-sm leading-7 text-foreground/75">
+            Somewhere between a private notebook and a public library. The margins are yours, too.
           </p>
         </div>
         <div className="border-b border-accent/25">

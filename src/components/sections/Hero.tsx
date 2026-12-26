@@ -1,4 +1,3 @@
-import { CalendarDays } from "lucide-react";
 import { hero } from "@/content/site";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
@@ -89,11 +88,18 @@ export default function Hero() {
           </Reveal>
 
           {/* CTAs */}
-          <Reveal delay={360}>
-            <div className="mt-12 flex flex-wrap gap-4">
-              <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
-              <Button href={hero.secondaryCta.href} variant="ghost">
-                {hero.secondaryCta.label}
+          <Reveal delay={360} className="@container">
+            <div className="mt-10 flex gap-1.5 whitespace-nowrap @max-[310px]:[&>a]:tracking-normal @max-[310px]:[&>a]:px-1 @max-[310px]:gap-0.5 @min-[500px]:gap-3 [&>a]:min-h-11 [&>a]:justify-center [&>a]:px-2 [&>a]:text-xs @min-[500px]:[&>a]:px-3 @min-[500px]:[&>a]:text-sm @min-[580px]:[&>a]:px-4 [&>a]:font-sans [&>a]:font-normal [&>a]:bg-transparent [&>a]:hover:bg-white/40">
+              <Button href={hero.primaryCta.href} variant="ghost" showArrow={false}>
+                <span className="@max-[500px]:hidden">{hero.primaryCta.label}</span>
+                <span className="@min-[500px]:hidden">Get an intro</span>
+              </Button>
+              <Button href={hero.secondaryCta.href} variant="ghost" showArrow={false}>
+                <span className="@max-[340px]:hidden">{hero.secondaryCta.label}</span>
+                <span className="@min-[340px]:hidden">The Meridian</span>
+              </Button>
+              <Button href={hero.callCta.href} variant="ghost" showArrow={false}>
+                {hero.callCta.label}
               </Button>
             </div>
           </Reveal>
@@ -113,10 +119,6 @@ export default function Hero() {
                 — {hero.quote.attribution}
               </figcaption>
             </figure>
-            <Button href={hero.callCta.href} variant="ghost" className="mt-7">
-              <CalendarDays size={16} aria-hidden />
-              {hero.callCta.label}
-            </Button>
           </Reveal>
         </div>
 
