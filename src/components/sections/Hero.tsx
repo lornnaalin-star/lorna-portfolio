@@ -98,9 +98,6 @@ export default function Hero() {
                 <span className="@max-[340px]:hidden">{hero.secondaryCta.label}</span>
                 <span className="@min-[340px]:hidden">The Meridian</span>
               </Button>
-              <Button href={hero.callCta.href} variant="ghost" showArrow={false}>
-                {hero.callCta.label}
-              </Button>
             </div>
           </Reveal>
 

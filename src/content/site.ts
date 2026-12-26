@@ -81,7 +81,6 @@ export const hero = {
   },
   intro:
     "I’m Lorna. I follow ideas as they change hands, from a conversation to a conviction, from a line in a budget to a day in someone’s life.",
-  callCta: { label: "Book a call", href: "https://calendly.com/lornnaalin/30min" },
   primaryCta: { label: "Ask for an introduction", href: links.introduction },
   // Shows "Read The Meridian" once links.meridian is set; until then, points to your writing.
   secondaryCta: links.meridian
@@ -134,9 +133,9 @@ export const rooms: Room[] = [
   {
     name: "U.S. Senate",
     photo: { src: senateImg, alt: "Lorna shaking hands in a U.S. Senate office" },
-    tagline: "Public policy",
+    tagline: "Press Intern",
     reflection:
-      "A single word in a bill can decide who qualifies for help. I think about the people on either side of that word.",
+      "I was a press intern in the office of Senator Chris Coons of Delaware. A single word in a bill can decide who qualifies for help. I still think about the people on either side of that word.",
   },
   {
     name: "Wall Street",
@@ -327,6 +326,7 @@ export const artworks: Artwork[] = [
 
 // ✏️ CONNECT
 export const connectIntro = {
+  callCta: { label: "Book a call", href: "https://calendly.com/lornnaalin/30min" },
   eyebrow: "V · Connect",
   title: "Come say hello",
   body: "I’m always glad to meet people building, writing or wondering about something. If you think I should know someone — or someone should know you — I’d love to make the introduction.",
