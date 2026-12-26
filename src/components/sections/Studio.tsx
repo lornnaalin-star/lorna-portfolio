@@ -1,63 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, X } from "lucide-react";
 import { artworks, links, studioIntro, type Artwork } from "@/content/site";
-import Section from "@/components/ui/Section";
-import SectionHeader from "@/components/ui/SectionHeader";
+import "./Studio.css";
+
 import Reveal from "@/components/ui/Reveal";
 import { useInstagramFeed } from "@/lib/useInstagramFeed";
 
 const toRoman = (n: number) =>
   ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"][n] ?? String(n + 1);
-
-// Soft "unpainted canvas" washes for pieces that don't have an image yet.
-const washes = [
-  "radial-gradient(circle at 30% 25%, var(--color-glow-pink), transparent 60%), radial-gradient(circle at 75% 80%, var(--color-glow-lavender), transparent 55%)",
-  "radial-gradient(circle at 70% 30%, var(--color-glow-lavender), transparent 60%), radial-gradient(circle at 20% 85%, rgba(155,75,87,0.12), transparent 55%)",
-];
-
-/** One framed piece: a portrait-shaped mat with the artwork centered, and a gallery label. */
-function FramedPiece({ art, index, onOpen }: { art: Artwork; index: number; onOpen: () => void }) {
-  return (
-    <button type="button" onClick={onOpen} className="group block w-full text-left" aria-label={`Open ${art.title}`}>
-      {/* the mat */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-white/70 p-5 shadow-[0_18px_40px_-30px_rgba(31,42,86,0.45)] transition-all duration-700 group-hover:-translate-y-1 group-hover:border-accent/30 group-hover:shadow-[0_30px_60px_-30px_rgba(31,42,86,0.5)] md:p-7">
-        {art.image ? (
-          <img
-            src={art.image}
-            alt={`${art.title}${art.medium ? `, ${art.medium.toLowerCase()}` : ""}, by Lorna Lin`}
-            loading="lazy"
-            className="h-full w-full object-contain drop-shadow-[0_6px_14px_rgba(31,42,86,0.18)] transition-transform duration-[1.4s] ease-out group-hover:scale-[1.02]"
-          />
-        ) : (
-          <div
-            className="flex h-full w-full items-center justify-center rounded-md"
-            style={{ backgroundImage: washes[index % washes.length] }}
-          >
-            <span className="font-serif text-5xl font-light text-foreground/15 italic">{toRoman(index)}</span>
-          </div>
-        )}
-        <span className="absolute right-4 bottom-3 text-[10px] tracking-[0.25em] text-muted/0 uppercase transition-colors duration-500 group-hover:text-muted">
-          Read the story
-        </span>
-      </div>
-
-      {/* the gallery label */}
-      <div className="mt-4 flex items-baseline gap-3 px-1">
-        <span className="font-serif text-sm text-accent/80 italic">{toRoman(index)}.</span>
-        <span className="min-w-0">
-          <span className="block font-serif text-xl leading-tight text-foreground transition-colors duration-500 group-hover:text-accent">
-            {art.title}
-          </span>
-          {(art.medium || art.year) && (
-            <span className="mt-1 block text-[11px] tracking-[0.12em] text-muted">
-              {[art.medium, art.year].filter(Boolean).join(" · ")}
-            </span>
-          )}
-        </span>
-      </div>
-    </button>
-  );
-}
 
 /** Full-size view of a piece with its story. Esc closes; ← → move between pieces. */
 function Lightbox({
@@ -73,31 +23,29 @@ function Lightbox({
 }) {
   const art = pieces[index];
 
+  const dialog = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowRight") onMove(1);
-      if (e.key === "ArrowLeft") onMove(-1);
-    };
-    window.addEventListener("keydown", onKey);
+    const modal = dialog.current!;
+    modal.showModal();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", onKey);
+      modal.close();
       document.body.style.overflow = prev;
     };
-  }, [onClose, onMove]);
+  }, []);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialog}
+      onCancel={onClose}
       aria-label={art.title}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/80 p-4 backdrop-blur-md md:p-10"
+      className="fixed inset-0 m-auto flex h-dvh max-h-none w-full max-w-none items-center justify-center bg-transparent p-4 text-foreground backdrop:bg-foreground/80 backdrop:backdrop-blur-md md:p-10"
       onClick={onClose}
     >
       <div
-        className="relative grid max-h-full w-full max-w-6xl overflow-y-auto rounded-2xl bg-background shadow-2xl md:grid-cols-12 md:overflow-hidden"
+        className="relative grid max-h-full w-full max-w-6xl overflow-y-auto rounded-2xl bg-background shadow-2xl md:grid-cols-12 md:overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* artwork */}
@@ -107,14 +55,14 @@ function Lightbox({
               key={art.image}
               src={art.image}
               alt={`${art.title}, by Lorna Lin`}
-              className="max-h-[55vh] w-auto max-w-full animate-[fadeIn_0.5s_ease-out] object-contain shadow-[0_20px_50px_-25px_rgba(31,42,86,0.6)] md:max-h-[76vh]"
+              className="max-h-[55vh] w-auto max-w-full studio-caption object-contain shadow-[0_20px_50px_-25px_rgba(31,42,86,0.6)] md:max-h-[76vh]"
             />
           )}
         </div>
 
         {/* story */}
         <div className="flex flex-col justify-between gap-10 p-8 md:col-span-5 md:p-12">
-          <div key={art.title} className="animate-[fadeIn_0.5s_ease-out]">
+          <div key={art.title} className="studio-caption">
             <p className="text-[10px] tracking-[0.3em] text-muted uppercase">
               Piece {toRoman(index)} of {toRoman(pieces.length - 1)}
             </p>
@@ -171,72 +119,100 @@ function Lightbox({
           <X size={18} strokeWidth={1.5} />
         </button>
       </div>
-      <style>{`@keyframes fadeIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }`}</style>
-    </div>
+    </dialog>
   );
 }
 
-/**
- * V · Studio — artwork from Poiesis Studio, hung like a gallery wall.
- * Edit `artworks` in src/content/site.ts. If none of them has an image and
- * links.instagramFeed is set, the latest Instagram posts are shown instead.
- */
 export default function Studio() {
   const feed = useInstagramFeed(links.instagramFeed);
-  const hasCurated = artworks.some((a) => a.image);
-  const pieces = hasCurated ? artworks : feed ?? artworks;
-
-  const [open, setOpen] = useState<number | null>(null);
-  const close = useCallback(() => setOpen(null), []);
-  const move = useCallback(
-    (delta: number) => setOpen((i) => (i === null ? i : (i + delta + pieces.length) % pieces.length)),
-    [pieces.length]
-  );
+  const pieces = artworks.some((a) => a.image) ? artworks : feed ?? artworks;
+  const [selected, select] = useState(0);
+  const [open, setOpen] = useState(false);
+  const start = useRef<number | null>(null);
+  const count = pieces.length;
+  if (!count) return null;
+  const index = selected % count;
+  const current = pieces[index];
+  const move = (step: number) => select((i) => (i + step + count) % count);
 
   return (
-    <Section id="studio" className="border-y border-border/70 bg-white/20">
-      <SectionHeader eyebrow={studioIntro.eyebrow} title={studioIntro.title} body={studioIntro.body} />
-
-      <div className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
-        {pieces.map((art, i) => (
-          <Reveal key={`${art.title}-${i}`} delay={(i % 3) * 100}>
-            <FramedPiece art={art} index={i} onOpen={() => setOpen(i)} />
-          </Reveal>
-        ))}
+    <section id="studio" aria-label={studioIntro.title}
+      className="relative border-y border-border py-20 md:py-24"
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") move(-1);
+        if (event.key === "ArrowRight") move(1);
+      }}
+    >
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-4 text-xs tracking-[0.28em] text-accent uppercase">{studioIntro.eyebrow}</p>
+            <h2 className="font-serif text-5xl md:text-6xl">{studioIntro.title}</h2>
+          </div>
+          <p className="max-w-sm text-sm leading-6 text-foreground/75">{studioIntro.body}</p>
+        </Reveal>
       </div>
 
-      {links.instagram && (
-        <Reveal>
-          <a
-            href={links.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-16 flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-card/70 p-7 transition-all duration-500 hover:border-accent/30 hover:bg-card sm:flex-row sm:items-center md:p-9"
-          >
-            <span className="flex items-center gap-5">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-border bg-background/60 text-muted transition-colors duration-500 group-hover:border-accent/40 group-hover:text-accent">
-                <Instagram size={18} strokeWidth={1.5} />
-              </span>
-              <span>
-                <span className="block text-[10px] tracking-[0.28em] text-muted uppercase">See the full studio</span>
-                <span className="mt-1 block font-serif text-2xl text-foreground transition-colors duration-500 group-hover:text-accent md:text-3xl">
-                  {studioIntro.handle}
-                </span>
-              </span>
-            </span>
-            <span className="flex items-center gap-2 text-[13px] tracking-[0.08em] text-foreground transition-colors group-hover:text-accent">
-              Visit on Instagram
-              <ArrowUpRight
-                size={15}
-                strokeWidth={1.5}
-                className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </span>
-          </a>
-        </Reveal>
-      )}
+      <Reveal>
+        <div className="studio-wall"
+          onTouchStart={(e) => { start.current = e.touches[0].clientX; }}
+          onTouchCancel={() => { start.current = null; }}
+          onTouchEnd={(e) => {
+            if (start.current === null) return;
+            const distance = start.current - e.changedTouches[0].clientX;
+            if (Math.abs(distance) > 48) move(Math.sign(distance));
+            start.current = null;
+          }}
+        >
+          {pieces.map((art, i) => {
+            const offset = (i - index + count + Math.floor(count / 2)) % count - Math.floor(count / 2);
+            const position = Math.max(-2, Math.min(2, offset));
+            return (
+              <button key={art.title + i} type="button"
+                className="studio-piece"
+                data-position={position}
+                aria-hidden={Math.abs(offset) > 1}
+                tabIndex={offset === 0 ? 0 : -1}
+                aria-label={offset ? `Show ${art.title}` : `Open ${art.title}`}
+                onClick={() => offset ? select(i) : setOpen(true)}
+              >
+                {art.image ? (
+                  <img src={art.image} alt={art.title} loading="lazy" />
+                ) : <span className="font-serif text-5xl">{toRoman(i)}</span>}
+              </button>
+            );
+          })}
+        </div>
+      </Reveal>
 
-      {open !== null && <Lightbox pieces={pieces} index={open} onClose={close} onMove={move} />}
-    </Section>
+      <div className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 text-center">
+        <button className="studio-arrow" aria-label="Previous artwork" onClick={() => move(-1)}><ArrowLeft size={20} /></button>
+        <div aria-live="polite" aria-atomic="true">
+          <p className="text-[11px] tracking-[0.24em] text-accent tabular-nums">{String(index + 1).padStart(2, "0")} / {count}</p>
+          <h3 key={index} className="studio-caption mt-2 font-serif text-3xl italic md:text-4xl">{current.title}</h3>
+          <button onClick={() => setOpen(true)} className="inline-flex items-center gap-2 py-3 text-xs tracking-wide hover:text-accent">
+            <Maximize2 size={14} /> View artwork &amp; story
+          </button>
+        </div>
+        <button className="studio-arrow" aria-label="Next artwork" onClick={() => move(1)}><ArrowRight size={20} /></button>
+      </div>
+
+      <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2 px-4" role="group" aria-label="Artwork index">
+        {pieces.map((art, i) => (
+          <button key={art.title + i} aria-label={`Select ${art.title}`} aria-pressed={index === i}
+            onClick={() => select(i)}
+            className="size-10 border border-transparent p-0.5 opacity-60 transition-opacity hover:opacity-100 aria-pressed:border-accent aria-pressed:opacity-100 md:size-14">
+            {art.image ? <img loading="lazy" src={art.image} alt="" className="size-full object-cover" /> : toRoman(i)}
+          </button>
+        ))}
+      </div>
+      {links.instagram && (
+        <a href={links.instagram} target="_blank" rel="noopener noreferrer"
+          className="mx-auto mt-10 flex w-fit items-center gap-2 text-sm text-foreground/75 hover:text-accent">
+          <Instagram size={16} /> {studioIntro.handle} <ArrowUpRight size={14} />
+        </a>
+      )}
+      {open && <Lightbox pieces={pieces} index={index} onClose={() => setOpen(false)} onMove={move} />}
+    </section>
   );
 }

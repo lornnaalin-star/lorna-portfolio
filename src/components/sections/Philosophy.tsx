@@ -16,6 +16,7 @@ export default function Philosophy() {
           <li className="[&>em]:text-accent">
             Ideas alone don’t change the world — only ideas that are <em>heard</em>, <em>understood</em>, and <em>felt</em> do.
           </li>
+          <li>Perspective is reality.</li>
         </ol>
       </div>
     </section>
