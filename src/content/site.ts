@@ -75,6 +75,7 @@ export const hero = {
   },
   intro:
     "I’m Lorna. I’m fascinated by the distance between human intentions and institutional outcomes. How compassion becomes policy, how belief becomes capital, and how ideas acquire the power to shape the lives of people.",
+  callCta: { label: "Book a call", href: "https://calendly.com/lornnaalin/30min" },
   primaryCta: { label: "Ask for an introduction", href: links.introduction },
   // Shows "Read The Meridian" once links.meridian is set; until then, points to your writing.
   secondaryCta: links.meridian

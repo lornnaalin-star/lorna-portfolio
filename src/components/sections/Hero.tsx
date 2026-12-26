@@ -1,3 +1,4 @@
+import { CalendarDays } from "lucide-react";
 import { hero } from "@/content/site";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
@@ -112,6 +113,10 @@ export default function Hero() {
                 — {hero.quote.attribution}
               </figcaption>
             </figure>
+            <Button href={hero.callCta.href} variant="ghost" className="mt-7">
+              <CalendarDays size={16} aria-hidden />
+              {hero.callCta.label}
+            </Button>
           </Reveal>
         </div>
 
