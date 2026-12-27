@@ -1,5 +1,5 @@
 import { ArrowUpRight, BookOpen, Github, Instagram, Linkedin, Mail } from "lucide-react";
-import { connectIntro, connectLinks, links } from "@/content/site";
+import { connectIntro, connectLinks } from "@/content/site";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
 import Button from "@/components/ui/Button";
@@ -37,9 +37,8 @@ export default function Connect() {
               </h2>
               <p className="mt-8 max-w-lg text-[16px] leading-relaxed text-muted">{connectIntro.body}</p>
               <p className="mt-6 font-serif text-xl text-foreground/80 italic">{connectIntro.signoff}</p>
-              <div className="mt-10 flex flex-wrap gap-3 max-sm:[&>a]:w-full max-sm:[&>a]:justify-center">
-                <Button href={links.introduction}>Ask for an introduction</Button>
-                <Button href={connectIntro.callCta.href} variant="ghost">{connectIntro.callCta.label}</Button>
+              <div className="mt-10 max-sm:[&>a]:w-full max-sm:[&>a]:justify-center">
+                <Button href={connectIntro.callCta.href}>{connectIntro.callCta.label}</Button>
               </div>
             </div>
 
