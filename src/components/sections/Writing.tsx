@@ -236,7 +236,6 @@ function MeridianDemo() {
             {[48, 102, 146].map(r => <ellipse key={r} cx="200" cy="150" rx={r} ry="146" />)}
             <ellipse cx="200" cy="150" rx="205" ry="71" transform="rotate(-54 200 150)" />
           </g>
-          <path fill="currentColor" d="M255 -1Q256 14 267 15Q256 16 255 31Q254 16 243 15Q254 14 255 -1" />
         </svg>
         <button type="button" aria-haspopup="dialog"
           className="relative block w-full overflow-hidden rounded-xl border border-[#e9d3d8]/50 bg-foreground shadow-2xl transition-colors hover:border-white"

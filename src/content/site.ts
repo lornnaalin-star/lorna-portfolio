@@ -133,7 +133,7 @@ export const rooms: Room[] = [
   {
     name: "U.S. Senate",
     photo: { src: senateImg, alt: "Lorna shaking hands in a U.S. Senate office" },
-    tagline: "(Press intern in the office of Senator Chris Coons of Delaware)",
+    tagline: "Press Intern\nSen. Chris Coons · Delaware",
     reflection:
       "What gets lost when a hundred pages of legislation become a headline?",
   },

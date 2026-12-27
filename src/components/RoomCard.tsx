@@ -33,7 +33,9 @@ export default function RoomCard({ room, index }: { room: Room; index: number })
       </p>
       <h4 className="relative mt-4 text-center font-serif text-4xl font-light text-foreground">{room.name}</h4>
       <p className="relative mt-2 text-center text-[12px] uppercase tracking-[0.2em] text-muted">
-        {room.tagline}
+        {room.tagline.split("\n").map((line, i) => (
+          <span key={line} className={i ? "mt-1 block text-sm normal-case tracking-normal" : "block"}>{line}</span>
+        ))}
       </p>
 
       <div className="relative mx-auto my-7 h-px w-10 bg-border transition-all duration-700 group-hover:w-20 group-hover:bg-accent/50" />
