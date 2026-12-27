@@ -1,6 +1,6 @@
 import SmartLink from "@/components/ui/SmartLink";
-import { useRef, useState } from "react";
-import { ArrowUpRight, Play, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Pause, Play, X } from "lucide-react";
 import { links, meridianFeature, posts, writingIntro, type Post } from "@/content/site";
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -128,7 +128,7 @@ export default function Writing() {
               aria-hidden
               className="pointer-events-none absolute -bottom-40 left-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(221,218,238,0.18),transparent_70%)]"
             />
-            <div className="relative grid gap-8 md:grid-cols-12 md:items-end">
+            <div className="relative grid gap-8 md:grid-cols-12 md:items-center">
               <div className="md:col-span-7">
                 <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-background/60">
                   <span className="h-px w-8 bg-[#e9d3d8]/60" />
@@ -153,7 +153,7 @@ export default function Writing() {
                   </div>
                 )}
               </div>
-              <div className="flex flex-col items-start gap-4 md:col-span-5 md:justify-self-end">
+              <div className="flex flex-col items-center gap-6 md:col-span-5">
                 <MeridianDemo />
                 <a href={links.meridian} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-background/25 px-6 py-3 text-[14px] tracking-[0.02em] transition-colors duration-500 group-hover:border-[#e9d3d8] group-hover:text-[#e9d3d8]">
                   {meridianFeature.linkLabel}
@@ -204,16 +204,60 @@ function MeridianDemo() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
+  const preview = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setPaused(motion.matches);
+    sync();
+    motion.addEventListener("change", sync);
+    return () => motion.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const video = preview.current!;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!open && !paused && entry.intersectionRatio >= 0.4) {
+        video.play().catch(error => {
+          if (error.name !== "AbortError") setPaused(true);
+        });
+      } else video.pause();
+    }, { threshold: 0.4 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [open, paused]);
+
   return (
     <>
-      <button type="button" aria-haspopup="dialog"
-        className="inline-flex items-center gap-3 rounded-full bg-background px-6 py-3 text-sm text-foreground transition-colors hover:bg-[#e9d3d8]"
-        onClick={() => {
-          setOpen(true);
-          dialog.current?.showModal();
-        }}>
-        <Play size={15} fill="currentColor" /> Watch demo · 1 min
-      </button>
+      <div className="relative mt-12 w-full">
+        <svg aria-hidden viewBox="0 0 400 300" className="pointer-events-none absolute left-1/2 top-1/2 w-[118%] -translate-x-1/2 -translate-y-1/2 overflow-visible text-[#e9d3d8]">
+          <g transform="rotate(22 200 150)" stroke="currentColor" strokeOpacity=".32" strokeWidth=".75" fill="none">
+            {[48, 102, 146].map(r => <ellipse key={r} cx="200" cy="150" rx={r} ry="146" />)}
+            <ellipse cx="200" cy="150" rx="205" ry="71" transform="rotate(-54 200 150)" />
+          </g>
+          <path fill="currentColor" d="M255 -1Q256 14 267 15Q256 16 255 31Q254 16 243 15Q254 14 255 -1" />
+        </svg>
+        <button type="button" aria-haspopup="dialog"
+          className="relative block w-full overflow-hidden rounded-xl border border-[#e9d3d8]/50 bg-foreground shadow-2xl transition-colors hover:border-white"
+          onClick={() => {
+            setOpen(true);
+            dialog.current?.showModal();
+          }}>
+          <video ref={preview} muted loop playsInline preload="none" aria-hidden
+            className="block aspect-video w-full"
+            poster={`${import.meta.env.BASE_URL}meridian-teaser.jpg`}
+            src={`${import.meta.env.BASE_URL}meridian-teaser.mp4`} />
+          <span className="flex h-12 items-center gap-3 border-t border-white/15 bg-white/5 pl-4 text-sm">
+            <Play size={14} fill="currentColor" /> Watch demo · 1 min
+          </span>
+        </button>
+        <button type="button" aria-label={paused ? "Play preview" : "Pause preview"}
+          className="absolute bottom-px right-px grid size-12 place-items-center hover:text-[#e9d3d8]"
+          onClick={() => setPaused(!paused)}>
+          {paused ? <Play size={16} /> : <Pause size={16} />}
+        </button>
+      </div>
       <dialog ref={dialog} aria-label="The Meridian demo"
         className="fixed inset-0 m-auto w-[94vw] max-w-5xl rounded-2xl bg-foreground text-background shadow-2xl backdrop:bg-black/75"
         onClose={() => setOpen(false)}
