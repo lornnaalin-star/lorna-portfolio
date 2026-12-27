@@ -230,13 +230,7 @@ function MeridianDemo() {
 
   return (
     <>
-      <div className="relative mt-12 w-full">
-        <svg aria-hidden viewBox="0 0 400 300" className="pointer-events-none absolute left-1/2 top-1/2 w-[118%] -translate-x-1/2 -translate-y-1/2 overflow-visible text-[#e9d3d8]">
-          <g transform="rotate(22 200 150)" stroke="currentColor" strokeOpacity=".32" strokeWidth=".75" fill="none">
-            {[48, 102, 146].map(r => <ellipse key={r} cx="200" cy="150" rx={r} ry="146" />)}
-            <ellipse cx="200" cy="150" rx="205" ry="71" transform="rotate(-54 200 150)" />
-          </g>
-        </svg>
+      <div className="relative w-full">
         <button type="button" aria-haspopup="dialog"
           className="relative block w-full overflow-hidden rounded-xl border border-[#e9d3d8]/50 bg-foreground shadow-2xl transition-colors hover:border-white"
           onClick={() => {
