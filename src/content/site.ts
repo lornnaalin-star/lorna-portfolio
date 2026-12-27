@@ -133,9 +133,9 @@ export const rooms: Room[] = [
   {
     name: "U.S. Senate",
     photo: { src: senateImg, alt: "Lorna shaking hands in a U.S. Senate office" },
-    tagline: "Press Intern",
+    tagline: "(Press intern in the office of Senator Chris Coons of Delaware)",
     reflection:
-      "I was a press intern in the office of Senator Chris Coons of Delaware. A single word in a bill can decide who qualifies for help. I still think about the people on either side of that word.",
+      "What gets lost when a hundred pages of legislation become a headline?",
   },
   {
     name: "Wall Street",
