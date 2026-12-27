@@ -1,5 +1,6 @@
 import SmartLink from "@/components/ui/SmartLink";
-import { ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowUpRight, Play, X } from "lucide-react";
 import { links, meridianFeature, posts, writingIntro, type Post } from "@/content/site";
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -116,10 +117,7 @@ export default function Writing() {
       {/* The Meridian — the publication Lorna is building. Edit `meridianFeature` in site.ts. */}
       {links.meridian && (
         <Reveal>
-          <a
-            href={links.meridian}
-            target="_blank"
-            rel="noopener noreferrer"
+          <div
             className="group relative mt-20 block overflow-hidden rounded-[2rem] border border-border bg-foreground px-8 py-12 text-background transition-all duration-700 hover:shadow-[0_30px_80px_-35px_rgba(31,42,86,0.6)] md:px-14 md:py-16"
           >
             <div
@@ -155,11 +153,12 @@ export default function Writing() {
                   </div>
                 )}
               </div>
-              <div className="md:col-span-5 md:justify-self-end">
-                <span className="inline-flex items-center gap-2 rounded-full border border-background/25 px-6 py-3 text-[14px] tracking-[0.02em] transition-colors duration-500 group-hover:border-[#e9d3d8] group-hover:text-[#e9d3d8]">
+              <div className="flex flex-col items-start gap-4 md:col-span-5 md:justify-self-end">
+                <MeridianDemo />
+                <a href={links.meridian} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-background/25 px-6 py-3 text-[14px] tracking-[0.02em] transition-colors duration-500 group-hover:border-[#e9d3d8] group-hover:text-[#e9d3d8]">
                   {meridianFeature.linkLabel}
                   <ArrowUpRight size={16} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+                </a>
               </div>
             </div>
 
@@ -170,7 +169,7 @@ export default function Writing() {
                   aria-hidden
                   className="pointer-events-none absolute inset-x-[10%] top-6 h-2/3 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(204,200,240,0.35),transparent_70%)] blur-2xl"
                 />
-                <figure className="relative mx-auto w-full max-w-4xl origin-bottom overflow-hidden rounded-t-xl border border-b-0 border-background/20 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)] transition-transform duration-[900ms] ease-out [transform:rotateX(14deg)] motion-safe:group-hover:[transform:rotateX(4deg)_translateY(-6px)]">
+                <a href={links.meridian} target="_blank" rel="noopener noreferrer" className="relative block mx-auto w-full max-w-4xl origin-bottom overflow-hidden rounded-t-xl border border-b-0 border-background/20 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)] transition-transform duration-[900ms] ease-out [transform:rotateX(14deg)] motion-safe:group-hover:[transform:rotateX(4deg)_translateY(-6px)]">
                   <div className="flex items-center gap-2 border-b border-black/5 bg-[#ece8e3] px-4 py-2.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#e0786f]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#e3b65b]" />
@@ -191,12 +190,48 @@ export default function Writing() {
                   </div>
                   {/* fade the bottom of the page into the card */}
                   <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-gradient-to-t from-foreground/60 to-transparent" />
-                </figure>
+                </a>
               </Reveal>
             )}
-          </a>
+          </div>
         </Reveal>
       )}
     </Section>
+  );
+}
+
+function MeridianDemo() {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <button type="button" aria-haspopup="dialog"
+        className="inline-flex items-center gap-3 rounded-full bg-background px-6 py-3 text-sm text-foreground transition-colors hover:bg-[#e9d3d8]"
+        onClick={() => {
+          setOpen(true);
+          dialog.current?.showModal();
+        }}>
+        <Play size={15} fill="currentColor" /> Watch demo · 1 min
+      </button>
+      <dialog ref={dialog} aria-label="The Meridian demo"
+        className="fixed inset-0 m-auto w-[94vw] max-w-5xl rounded-2xl bg-foreground text-background shadow-2xl backdrop:bg-black/75"
+        onClose={() => setOpen(false)}
+        onClick={event => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}>
+        <div className="flex items-center justify-between px-5 py-2">
+          <span className="font-serif text-xl">The Meridian</span>
+          <button type="button" aria-label="Close demo" className="p-3" onClick={() => dialog.current?.close()}>
+            <X size={20} />
+          </button>
+        </div>
+        {open && (
+          <video controls autoPlay playsInline aria-label="The Meridian demo"
+            className="block aspect-video max-h-[75dvh] w-full bg-black"
+            src={`${import.meta.env.BASE_URL}meridian-demo.mp4`} />
+        )}
+      </dialog>
+    </>
   );
 }
