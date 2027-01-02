@@ -1,0 +1,32 @@
+.note-margins {
+  position: absolute;
+  inset: -2px clamp(-40px, -3vw, -18px);
+  pointer-events: none;
+  color: #e9d3d8;
+  border-inline: 1px solid #e9d3d852;
+}
+.note-margins::before, .note-margins::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 7px;
+  background: repeating-linear-gradient(#e9d3d84a 0 1px, transparent 1px 28px);
+}
+.note-margins::after { right: 0; }
+.note-margins svg {
+  position: absolute;
+  translate: -50% -50%;
+  background: var(--color-foreground);
+  box-shadow: 0 0 0 3px var(--color-foreground);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note-margins path {
+    transform-origin: center;
+    animation: note-glimmer 5s ease-in-out infinite;
+    animation-delay: inherit;
+  }
+  @keyframes note-glimmer {
+    0%, 100% { opacity: .45; transform: scale(.6); }
+    50% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 3px #ffd9ce); }
+  }
+}
