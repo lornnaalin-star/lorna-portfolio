@@ -72,7 +72,7 @@ export default function Rooms() {
               {quote && (
                 <blockquote className="border-l border-accent/50 pl-5">
                   <p className="font-serif text-3xl italic text-foreground">“{quote.text}”</p>
-                  <footer className="mt-2 text-sm">Adapted from <cite>{quote.source}</cite></footer>
+                  <footer className="mt-2 text-sm">— {quote.speaker}, <cite>{quote.source}</cite> ({quote.year})</footer>
                 </blockquote>
               )}
               {paragraphs.map(text => (

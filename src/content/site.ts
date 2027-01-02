@@ -380,7 +380,7 @@ export const roomStories = [
   },
   {
     question: "What did Wall Street make you reconsider?",
-    quote: { text: "If finance is a gun, politics is the trigger.", source: "The Godfather Part III" },
+    quote: { text: "Finance is a gun. Politics is knowing when to pull the trigger.", speaker: "Don Licio Lucchesi", source: "The Godfather Part III", year: 1990 },
     paragraphs: [
       "I went into finance to learn how capital earns a return. That might sound like a long way from the nonprofit work I began in high school. To me, it was the next question. If a program works, who pays for its second year? Its tenth?",
       "Moving between Washington, D.C., and Wall Street, I kept coming back to the question that analogy leaves open. Who gets to aim?",
