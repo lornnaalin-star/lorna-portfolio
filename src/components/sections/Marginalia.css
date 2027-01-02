@@ -1,6 +1,7 @@
 .note-margins {
   position: absolute;
-  inset: -2px clamp(-40px, -3vw, -18px);
+  inset: 16px;
+  border-block: 3px double #eef2f766;
   pointer-events: none;
   color: #e9d3d8;
   border-inline: 1px solid #e9d3d852;

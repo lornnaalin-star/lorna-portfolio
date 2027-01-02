@@ -20,8 +20,8 @@ function MarginStars() {
 
 export default function Marginalia() {
   return (
-    <section id="marginalia" aria-labelledby="notes-title" className="relative bg-foreground text-background px-8 sm:px-16 py-16 md:py-20">
-      <div className="relative mx-auto max-w-5xl border-y-4 border-double border-background/40">
+    <section id="marginalia" aria-labelledby="notes-title" className="relative text-background px-4 sm:px-10 py-16 md:py-20">
+      <div className="relative mx-auto max-w-6xl bg-foreground px-8 py-4 sm:px-16 sm:py-6">
         <MarginStars />
         <header className="grid items-end gap-5 py-8 md:grid-cols-[1fr_auto]">
           <div>
