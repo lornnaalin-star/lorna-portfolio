@@ -384,7 +384,7 @@ export const roomStories = [
     paragraphs: [
       "I went into finance to learn how capital earns a return. That might sound like a long way from the nonprofit work I began in high school. To me, it was the next question. If a program works, who pays for its second year? Its tenth?",
       "Moving between Washington, D.C., and Wall Street, I kept coming back to the question that analogy leaves open. Who gets to aim?",
-      "I think social impact is a public responsibility, too. A legislature can make a promise it never funds. An investor can fund a project without ever asking the community what it needs. Lasting change takes both capital and political power, and I want the people who live with the outcome to have a say in how both are used.",
+      "I believe social impact is both a public and a corporate responsibility. I want to see governments and businesses work together to sustain what works, long after an election or a funding cycle ends. The people who live with those decisions deserve a say in what gets funded and how we judge its success.",
     ],
   },
   {
