@@ -69,7 +69,11 @@ export default function Rooms() {
               <span aria-hidden className="ml-auto hidden text-accent group-open:block">−</span>
             </summary>
             <div className="max-w-2xl space-y-4 pb-9 leading-7 text-foreground/85 md:ml-14">
-              {paragraphs.map(text => <p key={text}>{text}</p>)}
+              {paragraphs.map(text => (
+                <p key={text}>
+                  {text.split("*").map((part, i) => i % 2 ? <em key={i}>{part}</em> : part)}
+                </p>
+              ))}
             </div>
           </details>
         ))}

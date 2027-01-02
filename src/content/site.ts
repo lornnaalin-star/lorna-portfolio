@@ -397,8 +397,10 @@ export const roomStories = [
     question: "What draws you to entrepreneurship?",
     paragraphs: [
       "Many of the companies that shape our economy began as startups. What draws me to entrepreneurship is the moment before a company exists, when someone looks at a problem people have learned to live with and asks why they should have to.",
-      "I’m an entrepreneur who builds across worlds. Moving between politics, finance, and journalism, I kept hearing people wrestle with the same questions in different languages. What I missed was a place where they could think together.",
-      "I founded The Meridian to promote public thinking across disciplines and cultures. My ambition is to turn ideas into institutions that outlast their founders. For The Meridian, I’ll know we’re getting there when people I’ve never met are carrying on a conversation I didn’t have to start.",
+      "I’m an entrepreneur who builds across worlds. I still carry a question from my nonprofit work into every room I enter. Who gets to decide what a community needs?",
+      "In politics, I learned to listen for whose voices carry weight. In finance, I learned to follow the money behind a promise. Working in media and marketing made me wonder how a story can reach millions and still miss the people it’s about.",
+      "Art and fashion taught me to look twice. When I draw a portrait, I notice how someone holds their shoulders. Fashion makes me wonder how they want to be seen. I carry both questions into an interview. What do I see, and what would this person like me to understand?",
+      "I founded *The Meridian* to promote public thinking across disciplines and cultures. My ambition is to turn ideas into institutions that outlast their founders. For The Meridian, I’ll know we’re getting there when people I’ve never met are carrying on a conversation I didn’t have to start.",
     ],
   },
 ];
