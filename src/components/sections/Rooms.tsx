@@ -1,6 +1,6 @@
 import { ArrowUpRight, Lightbulb, Feather, HandHeart } from "lucide-react";
 import "./rooms.css";
-import { hero, practiceRooms, roomStories, rooms, roomsIntro } from "@/content/site";
+import { practiceRooms, roomStories, rooms, roomsIntro } from "@/content/site";
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import RoomCard from "@/components/RoomCard";
@@ -82,14 +82,10 @@ export default function Rooms() {
               ))}
               {program && (
                 <a href={program.url} target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-4 overflow-hidden rounded-xl bg-foreground pr-4 text-background hover:underline sm:gap-6">
-                  <img src={hero.portrait.src} alt={hero.portrait.alt} loading="lazy"
-                    className="h-32 w-20 shrink-0 object-cover sm:w-32" style={{ objectPosition: hero.portrait.focus }} />
-                  <span className="flex-1">
-                    <span className="block font-serif text-2xl leading-tight sm:text-3xl">{program.name}</span>
-                    <span className="mt-1 block text-xs text-[#e9d3d8]">Visit the program website</span>
-                  </span>
-                  <ArrowUpRight aria-hidden size={18} />
+                  className="inline-flex min-h-11 items-center gap-2 text-sm text-foreground underline underline-offset-4 hover:text-accent">
+                  <span className="sr-only">{program.name} — </span>
+                  {new URL(program.url).hostname}
+                  <ArrowUpRight aria-hidden size={16} />
                 </a>
               )}
             </div>
