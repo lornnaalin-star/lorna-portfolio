@@ -3,25 +3,27 @@ import { marginalia } from "@/content/site";
 
 export default function Marginalia() {
   return (
-    <section id="marginalia" className="relative bg-white/30 px-6 py-20 md:py-28">
-      <div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
-        <div>
-          <div className="flex items-center gap-3 text-xs tracking-[0.2em] text-accent uppercase">
-            <Feather size={19} strokeWidth={1.4} aria-hidden /> Open pages
+    <section id="marginalia" aria-labelledby="notes-title" className="relative bg-[#fbf8f1] px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-5xl border-y-4 border-double border-foreground/40">
+        <header className="grid items-end gap-5 py-8 md:grid-cols-[1fr_auto]">
+          <div>
+            <p className="flex items-center gap-3 text-xs uppercase tracking-[0.24em] text-accent">
+              <Feather size={18} strokeWidth={1.4} aria-hidden /> What I notice
+            </p>
+            <h2 id="notes-title" className="mt-3 font-serif text-6xl italic md:text-8xl">Marginalia</h2>
           </div>
-          <h2 className="mt-5 font-serif text-6xl italic">Marginalia</h2>
-          <p className="mt-4 max-w-64 text-pretty text-sm leading-7 text-foreground/75">
-            This is my private notebook and public library. The margins are yours, too.
+          <p className="max-w-72 text-pretty text-sm leading-7 text-foreground/80 md:pb-2">
+            From my private notebook to a public library — the margins are yours, too.
           </p>
-        </div>
-        <div className="border-b border-accent/25">
+        </header>
+        <div className="grid md:grid-cols-2 md:gap-x-14">
           {marginalia.map(({ title, text }, index) => (
-            <article key={title} className="grid grid-cols-[2rem_1fr] gap-3 border-t border-accent/25 py-6">
-              <span aria-hidden className="font-serif text-xl italic text-accent">0{index + 1}</span>
-              <div>
-                <h3 className="mb-2 font-serif text-3xl italic text-accent">{title}</h3>
-                <p className="text-[15px] leading-7">{text}</p>
-              </div>
+            <article key={title} className="border-t border-accent/35 py-7">
+              <h3 className="mb-3 flex items-baseline gap-4 font-serif text-3xl italic text-accent">
+                <span aria-hidden className="text-xl">{String(index + 1).padStart(2, "0")}</span>
+                {title}
+              </h3>
+              <p className="text-pretty font-serif text-xl leading-7">{text}</p>
             </article>
           ))}
         </div>
