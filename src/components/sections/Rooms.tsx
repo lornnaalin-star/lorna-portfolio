@@ -1,6 +1,6 @@
 import { Lightbulb, Feather, HandHeart } from "lucide-react";
 import "./rooms.css";
-import { practiceRooms, rooms, roomsIntro } from "@/content/site";
+import { practiceRooms, roomStories, rooms, roomsIntro } from "@/content/site";
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import RoomCard from "@/components/RoomCard";
@@ -48,7 +48,7 @@ export default function Rooms() {
                       src={room.photo.src}
                       alt={room.photo.alt}
                       loading="lazy"
-                      className="float-left mr-4 mb-2 w-24 rounded-lg shadow-sm motion-safe:-rotate-2 motion-safe:transition-transform hover:rotate-0 sm:max-lg:float-none"
+                      className="mb-4 max-h-64 w-full rounded-lg object-contain object-left"
                     />
                   )}
                   <p className="text-[15px] leading-relaxed text-foreground/75">{room.reflection}</p>
@@ -57,6 +57,22 @@ export default function Rooms() {
             );
           })}
         </div>
+      </div>
+      <div id="perspectives" className="mt-20 border-b border-accent/25">
+        <RoomHeading>In my own words</RoomHeading>
+        {roomStories.map(({ question, paragraphs }, index) => (
+          <details key={question} open={index === 0} className="group border-t border-accent/25">
+            <summary className="flex cursor-pointer list-none items-center gap-4 py-6 font-serif text-3xl md:gap-8 md:text-4xl [&::-webkit-details-marker]:hidden">
+              <span aria-hidden className="text-xl italic text-accent">0{index + 1}</span>
+              {question}
+              <span aria-hidden className="ml-auto text-accent group-open:hidden">+</span>
+              <span aria-hidden className="ml-auto hidden text-accent group-open:block">−</span>
+            </summary>
+            <div className="max-w-2xl space-y-4 pb-9 leading-7 text-foreground/85 md:ml-14">
+              {paragraphs.map(text => <p key={text}>{text}</p>)}
+            </div>
+          </details>
+        ))}
       </div>
     </Section>
   );

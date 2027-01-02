@@ -80,7 +80,7 @@ export const hero = {
     after: "they rarely share.",
   },
   intro:
-    "I’m Lorna. I follow ideas as they change hands, from a conversation to a conviction, from a line in a budget to a day in someone’s life.",
+    "I’m Lorna, a Penn graduate in economics and political science. I’m building The Meridian to promote public thinking. I explore how power, capital, and information shape the world we live in.",
   primaryCta: { label: "Ask for an introduction", href: links.introduction },
   // Shows "Read The Meridian" once links.meridian is set; until then, points to your writing.
   secondaryCta: links.meridian
@@ -119,7 +119,7 @@ export type Room = {
 export const roomsIntro = {
   eyebrow: "II · Rooms",
   title: "The rooms I move through",
-  body: "I move from room to room, gathering perspective along the way. A question I leave one room with often finds its answer in another.",
+  body: "I gather perspective as I move between rooms. Each one changes what I notice in the next.",
 };
 
 export const rooms: Room[] = [
@@ -135,14 +135,14 @@ export const rooms: Room[] = [
     photo: { src: senateImg, alt: "Lorna shaking hands in a U.S. Senate office" },
     tagline: "Press Intern\nSen. Chris Coons · Delaware",
     reflection:
-      "What gets lost when a hundred pages of legislation become a headline?",
+      "As a press intern, I saw how much of a bill can disappear into a headline. I began to wonder whose perspective survives the edit.",
   },
   {
     name: "Wall Street",
     photo: { src: wallStreetImg, alt: "Group portrait beneath an American flag in a Wall Street lobby" },
     tagline: "Finance",
     reflection:
-      "Every investment is a vote for one possible future. I wonder which futures never make it into the room.",
+      "I went into finance to understand returns. My question came from nonprofit work. What keeps a good project alive after the first round of funding runs out?",
   },
 ];
 
@@ -150,16 +150,16 @@ export const practiceRooms = [
   {
     name: "Startups",
     photo: { src: beliImg, alt: "Lorna with Beli’s CEO" },
-    reflection: "Meeting Beli’s CEO left me wondering how an app can capture the difference between “This restaurant is good” and “You’d love this place.”",
+    reflection: "Meeting Beli’s CEO got me thinking about the difference between a rating and a recommendation. How does an app learn the difference between “This place is good” and “You’d love it”?",
   },
   {
     name: "Media",
     photo: { src: meridianLogo, alt: "The Meridian logo" },
-    reflection: "At The Meridian, I keep thinking about the distance between the person who lives a story and the person who gets to tell it.",
+    reflection: "I started The Meridian to promote public thinking. I want to follow founders long enough to see what becomes of the ideas they first described to us.",
   },
   {
     name: "Nonprofit work",
-    reflection: "My nonprofit work began in high school. When we talk about social impact, I still wonder who gets to decide what a community needs.",
+    reflection: "My nonprofit work began in high school. I learned that people can agree on a goal and still disagree about what social impact looks like. Who gets to decide what a community needs?",
   },
 ];
 
@@ -173,7 +173,7 @@ export type Field = {
 export const fieldsIntro = {
   eyebrow: "III · Fields",
   title: "Fields of attention",
-  body: "Not subjects so much as questions I keep returning to. Hover or tap one to see what it asks of me.",
+  body: "Choose a field to see the question I’m following.",
 };
 
 export const fields: Field[] = [
@@ -181,7 +181,7 @@ export const fields: Field[] = [
   { name: "Markets", question: "What does a market know that a government cannot?" },
   { name: "Power", question: "Who benefits when a political question becomes a technical one?" },
   { name: "Ambition", question: "When did ambition become a substitute for imagination?" },
-  { name: "Value", question: "What do we lose when everything valuable becomes measurable?" },
+  { name: "Value", question: "What changes when the same hour of care is paid work in one home and a family duty in another?" },
 ];
 
 // ✏️ WRITING — editorial archive. Replace placeholders as you publish.
@@ -366,5 +366,32 @@ export const marginalia = [
   {
     title: "On knowledge and experience",
     text: "Now that AI can give millions of people an answer in seconds, is knowledge itself a good we can share, or must each of us arrive at it through our own experience and judgment?",
+  },
+];
+
+export const roomStories = [
+  {
+    question: "What surprised you in Washington?",
+    paragraphs: [
+      "Power is about people. I knew that in theory. It took working in Senator Chris Coons’s press office for me to realize how often I’d mistaken the argument I saw online for the whole story.",
+      "Parties bring people with different interests together to win power. What interests me now is how much I miss when I let a party label stand in for a person. I can know exactly how someone voted and still have no idea what they were trying to protect.",
+      "That’s why I think America’s diversity is one of its greatest diplomatic strengths. I want leaders from different regions and ethnic communities to have a real say in national policy. When Washington debates how to approach another country, I want people who know its languages, its history and its local disagreements at the table early enough to change the plan.",
+    ],
+  },
+  {
+    question: "What did Wall Street make you reconsider?",
+    paragraphs: [
+      "I went into finance to learn how capital earns a return. That might sound like a long way from the nonprofit work I began in high school. To me, it was the next question. If a program works, who pays for its second year? Its tenth?",
+      "Moving between Washington and Wall Street, I kept turning over an analogy I’d heard. If finance is the gun, politics is the trigger. What stayed with me was the question it left out. Who gets to aim?",
+      "I think social impact is a public responsibility, too. A legislature can make a promise it never funds. An investor can fund a project without ever asking the community what it needs. Lasting change takes both capital and political power, and I want the people who live with the outcome to have a say in how both are used.",
+    ],
+  },
+  {
+    question: "Why did you start The Meridian?",
+    paragraphs: [
+      "The part of a founder interview I’m most curious about happens a year later. If I asked the same questions again, how many of the answers would still be true?",
+      "I wanted to bring what I learned in a Senate press office to the questions I had about startups. That’s why I started The Meridian. I want to cover a company the way a reporter covers a beat, returning as people leave, ideas change and the original plan comes apart. Sometimes the company survives by giving up the very idea that got it started.",
+      "Is there a formula for building a successful company? I don’t know how we’d find one if we only interviewed the winners. I want to build a community where entrepreneurs can talk as openly about a business they closed as one they grew. That’s what promoting public thinking means to me.",
+    ],
   },
 ];
