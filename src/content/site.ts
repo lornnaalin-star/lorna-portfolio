@@ -393,4 +393,12 @@ export const roomStories = [
       "Is there a formula for building a successful company? I don’t know how we’d find one if we only interviewed the winners. I want to build a community where entrepreneurs can talk as openly about a business they closed as one they grew. That’s what promoting public thinking means to me.",
     ],
   },
+  {
+    question: "What draws you to entrepreneurship?",
+    paragraphs: [
+      "Many of the companies that shape our economy began as startups. What draws me to entrepreneurship is the moment before a company exists, when someone looks at a problem people have learned to live with and asks why they should have to.",
+      "I’m an entrepreneur who builds across worlds. Moving between politics, finance, and journalism, I kept hearing people wrestle with the same questions in different languages. What I missed was a place where they could think together.",
+      "I founded The Meridian to promote public thinking across disciplines and cultures. My ambition is to turn ideas into institutions that outlast their founders. For The Meridian, I’ll know we’re getting there when people I’ve never met are carrying on a conversation I didn’t have to start.",
+    ],
+  },
 ];

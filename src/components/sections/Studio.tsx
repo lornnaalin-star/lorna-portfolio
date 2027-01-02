@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, Shuffle, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Maximize2, X } from "lucide-react";
 import { artworks, links, studioIntro, type Artwork } from "@/content/site";
 import "./Studio.css";
 
@@ -133,8 +133,7 @@ export default function Studio() {
   const wall = useRef<HTMLDivElement>(null);
   const [motionAllowed, setMotionAllowed] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const playing = motionAllowed && !focused && !hovered;
+  const playing = motionAllowed && !focused;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -175,11 +174,13 @@ export default function Studio() {
   return (
     <section id="studio" aria-label={studioIntro.title}
       className="relative border-y border-border py-20 md:py-24"
-      onFocus={() => setFocused(true)}
+      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+      onPointerDown={() => setFocused(false)}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
       }}
       onKeyDown={(event) => {
+        setFocused(true);
         if (event.key === "ArrowLeft") move(-1);
         if (event.key === "ArrowRight") move(1);
       }}
@@ -196,8 +197,6 @@ export default function Studio() {
 
       <Reveal>
         <div ref={wall} className="studio-wall"
-          onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
-          onPointerLeave={() => setHovered(false)}
           onTouchStart={(e) => { start.current = e.touches[0].clientX; }}
           onTouchCancel={() => { start.current = null; }}
           onTouchEnd={(e) => {
@@ -244,17 +243,6 @@ export default function Studio() {
         <button className="studio-arrow" aria-label="Next artwork" onClick={() => move(1)}><ArrowRight size={20} /></button>
       </div>
 
-      {count > 1 && (
-        <div className="flex justify-center gap-6 text-xs tracking-wide text-accent">
-          <button type="button" className="group flex min-h-11 items-center gap-2 hover:underline"
-            onClick={() => {
-              move(1 + Math.floor(Math.random() * (count - 1)));
-            }}>
-            <Shuffle size={14} className="motion-safe:transition-transform motion-safe:group-hover:-rotate-12" />
-            Surprise me
-          </button>
-        </div>
-      )}
       <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2 px-4" role="group" aria-label="Artwork index">
         {pieces.map((art, i) => (
           <button key={art.title + i} aria-label={`Select ${art.title}`} aria-pressed={index === i}
