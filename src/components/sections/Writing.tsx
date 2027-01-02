@@ -1,3 +1,4 @@
+import AppProject from "./AppProject";
 import SmartLink from "@/components/ui/SmartLink";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play, X } from "lucide-react";
@@ -18,11 +19,11 @@ export default function Writing() {
 
   return (
     <Section id="writing">
-      <SectionHeader {...writingIntro} />
+      <SectionHeader {...writingIntro} eyebrow="IV · Writing & building" body="I’m writing a book and building an app for The Meridian, my independent publication." />
 
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Featured */}
-        <Reveal className={rest.length ? "lg:col-span-5" : "lg:col-span-12"}>
+        <Reveal>
           <SmartLink
             href={postHref(featured)}
             className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card/80 p-8 transition-all duration-700 hover:border-accent/30 hover:shadow-[0_30px_70px_-35px_rgba(31,42,86,0.3)] md:p-10"
@@ -62,9 +63,11 @@ export default function Writing() {
           </SmartLink>
         </Reveal>
 
+        <AppProject />
+
         {/* Archive index — only when there's more than one piece */}
         {rest.length > 0 && (
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-2">
           <Reveal>
             <div className="hidden grid-cols-12 border-b border-border pb-3 text-[10px] uppercase tracking-[0.28em] text-muted md:grid">
               <span className="col-span-1">No.</span>

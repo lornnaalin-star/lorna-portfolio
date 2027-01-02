@@ -61,10 +61,9 @@ export const links = {
 export const navItems = [
   { id: "daydream", label: "Intro" },
   { id: "rooms", label: "Rooms" },
-  { id: "app", label: "Building" },
   { id: "fields", label: "Fields" },
   { id: "marginalia", label: "Marginalia" },
-  { id: "writing", label: "Writing" },
+  { id: "writing", label: "Projects" },
   { id: "connect", label: "Connect" },
   { id: "studio", label: "Studio" },
 ] as const;
@@ -80,7 +79,7 @@ export const hero = {
     after: "they rarely share.",
   },
   intro:
-    "I’m Lorna, a Penn graduate in economics and political science. I’m building The Meridian to promote public thinking. I explore how power, capital, and information shape the world we live in.",
+    "I’m Lorna Lin, a graduate of the University of Pennsylvania, where I studied economics and political science. I founded The Meridian to promote public thinking about how power, capital, and information shape the decisions institutions make.",
   primaryCta: { label: "Ask for an introduction", href: links.introduction },
   // Shows "Read The Meridian" once links.meridian is set; until then, points to your writing.
   secondaryCta: links.meridian
@@ -200,7 +199,7 @@ export const writingIntro = {
 
 // ✏️ THE MERIDIAN — shown as a feature card at the end of the Writing section.
 export const meridianFeature = {
-  label: "Currently building",
+  label: "The publication",
   title: "The Meridian",
   body: "The Meridian is an independent editorial publication promoting public thinking across disciplines and cultures. Through journalism, founder stories, and industry reflection, we invite people to question assumptions, understand the institutions shaping their lives, and imagine what they could build or change.",
   // ✏️ The vision — shown as a short passage on the card.
