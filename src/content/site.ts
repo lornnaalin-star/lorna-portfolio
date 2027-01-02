@@ -371,18 +371,18 @@ export const marginalia = [
 
 export const roomStories = [
   {
-    question: "What surprised you in Washington?",
+    question: "What surprised you in Washington, D.C.?",
     paragraphs: [
       "Power is about people. I knew that in theory. It took working in Senator Chris Coons’s press office for me to realize how often I’d mistaken the argument I saw online for the whole story.",
       "Parties bring people with different interests together to win power. What interests me now is how much I miss when I let a party label stand in for a person. I can know exactly how someone voted and still have no idea what they were trying to protect.",
-      "That’s why I think America’s diversity is one of its greatest diplomatic strengths. I want leaders from different regions and ethnic communities to have a real say in national policy. When Washington debates how to approach another country, I want people who know its languages, its history and its local disagreements at the table early enough to change the plan.",
+      "That’s why I think America’s diversity is one of its greatest diplomatic strengths. I want leaders from different regions and ethnic communities to have a real say in national policy. When policymakers in Washington, D.C., debate how to approach another country, I want people who know its languages, its history and its local disagreements at the table early enough to change the plan.",
     ],
   },
   {
     question: "What did Wall Street make you reconsider?",
     paragraphs: [
       "I went into finance to learn how capital earns a return. That might sound like a long way from the nonprofit work I began in high school. To me, it was the next question. If a program works, who pays for its second year? Its tenth?",
-      "Moving between Washington and Wall Street, I kept turning over an analogy I’d heard. If finance is the gun, politics is the trigger. What stayed with me was the question it left out. Who gets to aim?",
+      "Moving between Washington, D.C., and Wall Street, I kept turning over an analogy I’d heard. If finance is the gun, politics is the trigger. What stayed with me was the question it left out. Who gets to aim?",
       "I think social impact is a public responsibility, too. A legislature can make a promise it never funds. An investor can fund a project without ever asking the community what it needs. Lasting change takes both capital and political power, and I want the people who live with the outcome to have a say in how both are used.",
     ],
   },
